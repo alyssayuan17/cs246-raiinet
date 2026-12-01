@@ -8,7 +8,7 @@
 TARGET = main
 
 # Source files
-SRC = main.cc
+SRC = code/main.cc
 
 # Dependencies / Modules
 MODULES = memory variant stdexcept vector string fstream sstream map iostream
