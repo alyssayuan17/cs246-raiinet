@@ -1,38 +1,35 @@
-#include <iostream>
-#include <string>
+import <iostream>;
+import <string>;
+import <vector>;
+import <stdexcept>;
+import options;
+import game;
+import controller;
 
-int main() {
-    std::string command;
+using namespace std;
 
-    while (std::getline(std::cin, command)) {
-        if (command == "quit") {
-            break;
-        }
+int main(int argc, char *argv[]) {
+    // Command-line arguments as C++ strings, without the program name.
+    vector<string> args;
+    for (int i = 1; i < argc; ++i) {
+        args.push_back(argv[i]);
+    }
 
-        if (command == "board") {
-            std::cout <<
-                "Player 1:\n"
-                "Downloaded: 0D, 0V\n"
-                "Abilities: 5\n"
-                "a: V1 b: D4 c: V3 d: V2\n"
-                "e: D3 f: V4 g: D2 h: D1\n"
-                "========\n"
-                "abcSSfgh\n"
-                "...de...\n"
-                "........\n"
-                "........\n"
-                "........\n"
-                "........\n"
-                "...DE...\n"
-                "ABCSSFGH\n"
-                "========\n"
-                "Player 2:\n"
-                "Downloaded: 0D, 0V\n"
-                "Abilities: 5\n"
-                "A: ? B: ? C: ? D: ?\n"
-                "E: ? F: ? G: ? H: ?\n";
-        } else {
-            std::cout << "Unknown command\n";
-        }
+    try {
+        Options options = parseOptions(args);
+        Game game{options};
+
+        // PLACEHOLDER - expected to change. Owner: Karen (displays).
+        // TODO: create TextDisplay (and GraphicsDisplay if options.graphics)
+        // and attach them to game.
+
+        Controller controller{game, cout, cout};
+        controller.run(cin);
+    } catch (invalid_argument &e) {
+        // Bad command-line arguments or setup, e.g. -ability1 LLLFD.
+        cerr << "Error: " << e.what() << endl;
+        cerr << "Usage: ./raiinet [-ability1 <order>] [-ability2 <order>] "
+             << "[-link1 <file>] [-link2 <file>] [-graphics]" << endl;
+        return 1;
     }
 }
