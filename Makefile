@@ -13,12 +13,30 @@ SRC = \
   code/abilityargs.cc \
   code/ability.cc \
   code/ability-impl.cc \
+  code/linkboostability.cc \
+  code/linkboostability-impl.cc \
+  code/downloadability.cc \
+  code/downloadability-impl.cc \
+  code/scanability.cc \
+  code/scanability-impl.cc \
+  code/polarizeability.cc \
+  code/polarizeability-impl.cc \
+  code/hideability.cc \
+  code/hideability-impl.cc \
+  code/iceability.cc \
+  code/iceability-impl.cc \
+  code/teleportability.cc \
+  code/teleportability-impl.cc \
+  code/firewallability.cc \
+  code/firewallability-impl.cc \
+  code/abilityfactory.cc \
+  code/abilityfactory-impl.cc \
   code/main.cc
 
 OBJ = $(SRC:.cc=.o)
 
 # Dependencies / Modules (system headers to precompile as GCMS)
-MODULES = memory variant stdexcept vector string fstream sstream map iostream
+MODULES = memory variant stdexcept vector string fstream sstream map iostream functional
 
 ARGS =
 
@@ -49,6 +67,43 @@ all: $(TARGET)
 code/abilityargs.o: code/types.o
 code/ability.o: code/abilityargs.o
 code/ability-impl.o: code/ability.o
+
+code/linkboostability.o: code/ability.o
+code/linkboostability-impl.o: code/linkboostability.o
+
+code/downloadability.o: code/ability.o
+code/downloadability-impl.o: code/downloadability.o
+
+code/scanability.o: code/ability.o
+code/scanability-impl.o: code/scanability.o
+
+code/polarizeability.o: code/ability.o
+code/polarizeability-impl.o: code/polarizeability.o
+
+code/hideability.o: code/ability.o
+code/hideability-impl.o: code/hideability.o
+
+code/iceability.o: code/ability.o
+code/iceability-impl.o: code/iceability.o
+
+code/teleportability.o: code/ability.o
+code/teleportability-impl.o: code/teleportability.o
+
+code/firewallability.o: code/ability.o
+code/firewallability-impl.o: code/firewallability.o
+
+code/abilityfactory.o: code/ability.o
+code/abilityfactory-impl.o: \
+  code/abilityfactory.o \
+  code/linkboostability.o \
+  code/downloadability.o \
+  code/scanability.o \
+  code/polarizeability.o \
+  code/hideability.o \
+  code/iceability.o \
+  code/teleportability.o \
+  code/firewallability.o
+
 code/main.o: code/ability.o
 
 $(TARGET): $(MODULEDIR) $(OBJ)
