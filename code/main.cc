@@ -1,5 +1,7 @@
-#include <iostream>
-#include <string>
+import <iostream>;
+import <string>;
+
+import ability;
 
 int main() {
     std::string command;

@@ -1,9 +1,18 @@
 export module ability;
 
-// Ability: Abstract ability card; use() is a template method over validate()/apply().
-// Placeholder class; interface to be filled in from uml.pdf.
+import abilityargs;
+
+export class Game;
+
 export class Ability {
   public:
-    Ability();
-    virtual ~Ability();
+    virtual ~Ability() = default;
+
+    bool use(Game &game, AbilityArgs &args);
+
+    virtual char code() const = 0;
+
+  protected:
+    virtual bool validate(Game &game, AbilityArgs &args) = 0;
+    virtual bool apply(Game &game, AbilityArgs &args) = 0;
 };

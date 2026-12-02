@@ -1,14 +1,21 @@
 # == Usage ==
-# make:                  compiles dependencies listed in MODULES and source listed in SRC
-# make run:              compiles and runs executable listed in TARGET
-# make run ARGS="x y z": compiles and runs executable passing in x y z as parameters
-# make clean:            deletes executable and all compiled dependencies
+# make:                  builds executable listed in TARGET
+# make run:              builds and runs executable listed in TARGET
+# make run ARGS="x y z": builds and runs executable passing in x y z as parameters
+# make clean:            deletes executable and compiled artifacts
 
 # Target executable
 TARGET = main
 
-# Source files
-SRC = code/main.cc
+# Source files (keep this list explicit while you\x27re early in the project)
+SRC = \
+  code/types.cc \
+  code/abilityargs.cc \
+  code/ability.cc \
+  code/ability-impl.cc \
+  code/main.cc
+
+OBJ = $(SRC:.cc=.o)
 
 # Dependencies / Modules (system headers to precompile as GCMS)
 MODULES = memory variant stdexcept vector string fstream sstream map iostream
@@ -21,7 +28,7 @@ UNAME_S := $(shell uname -s)
 
 # Defaults:
 # - macOS: use Apple clang (works with macOS headers out of the box)
-# - Linux/Waterloo: prefer the CS246 wrappers (`g++20`, `g++20h`) if available.
+# - Linux/Waterloo: prefer the CS246 wrappers (g++20, g++20h) if available.
 ifeq ($(UNAME_S),Darwin)
 CXX ?= c++
 CXXFLAGS ?= -Wall -std=c++20
@@ -38,8 +45,17 @@ endif
 
 all: $(TARGET)
 
-$(TARGET): $(SRC) $(MODULEDIR)
-	@$(CXX) $(CXXFLAGS) -g $(SRC) -o $@
+# --- Module dependency edges (GCC requires imports built first) ---
+code/abilityargs.o: code/types.o
+code/ability.o: code/abilityargs.o
+code/ability-impl.o: code/ability.o
+code/main.o: code/ability.o
+
+$(TARGET): $(MODULEDIR) $(OBJ)
+	@$(CXX) $(CXXFLAGS) -g $(OBJ) -o $@
+
+%.o: %.cc
+	@$(CXX) $(CXXFLAGS) -g -c $< -o $@
 
 ifneq ($(MODULEDIR),)
 $(MODULEDIR):
@@ -54,4 +70,4 @@ run: $(TARGET)
 	@./$(TARGET) $(ARGS)
 
 clean:
-	@rm -rf $(TARGET) $(MODULEDIR) *.o
+	@rm -rf $(TARGET) $(MODULEDIR) code/*.o
