@@ -12,7 +12,7 @@ export struct LinkSpec {
 };
 
 // Link: A single data/virus piece; decides what it shows to each viewer.
-//
+
 // The owner is stored as a player index (0 = player 1, 1 = player 2) rather
 // than a Player*, because Player owns its Links and modules cannot import
 // each other in a cycle.
