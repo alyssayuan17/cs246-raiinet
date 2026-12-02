@@ -1,5 +1,7 @@
 module celleffect;
 
-CellEffect::CellEffect() {}
+CellEffect::CellEffect(int owner) : owner{owner} {}
 
 CellEffect::~CellEffect() {}
+
+int CellEffect::getOwner() const { return owner; }

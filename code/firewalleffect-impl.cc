@@ -1,5 +1,7 @@
 module firewalleffect;
 
-FirewallEffect::FirewallEffect() {}
+FirewallEffect::FirewallEffect(int owner) : CellEffect{owner} {}
 
-FirewallEffect::~FirewallEffect() {}
+bool FirewallEffect::canEnter(const Link &) const { return true; }
+
+char FirewallEffect::symbol() const { return getOwner() == 0 ? 'm' : 'w'; }
