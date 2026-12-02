@@ -1,9 +1,37 @@
 export module player;
 
+import ability;
+import abilityargs;
+import link;
+
+import <array>;
+import <memory>;
+import <vector>;
+
 // Player: A player: owns links and ability cards, tracks downloads.
 // Placeholder class; interface to be filled in from uml.pdf.
 export class Player {
+    int playerIndex; // 0 = P1, 1 = P2
+    int downloadedData = 0;
+    int downloadedVirus = 0;
+
+    std::vector<std::unique_ptr<Link>> links;
+    std::array<std::unique_ptr<Ability>, 5> abilities;
+
   public:
-    Player();
-    ~Player();
+    Player(int playerIndex, std::vector<std::unique_ptr<Link>> links,
+           std::array<std::unique_ptr<Ability>, 5> abilities);
+
+    int getPlayerIndex() const;
+
+    int getDownloadedData() const;
+    int getDownloadedVirus() const;
+
+    Link *findOwnedLink(char id);
+    const Link *findOwnedLink(char id) const;
+
+    bool hasAbility(int slot) const;
+    bool useAbility(int slot, GameContext &game, AbilityArgs &args);
+
+    void recordDownload(const Link &link);
 };

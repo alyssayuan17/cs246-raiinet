@@ -13,6 +13,10 @@ SRC = \
   code/abilityargs.cc \
   code/ability.cc \
   code/ability-impl.cc \
+  code/link.cc \
+  code/link-impl.cc \
+  code/player.cc \
+  code/player-impl.cc \
   code/linkboostability.cc \
   code/linkboostability-impl.cc \
   code/downloadability.cc \
@@ -36,7 +40,8 @@ SRC = \
 OBJ = $(SRC:.cc=.o)
 
 # Dependencies / Modules (system headers to precompile as GCMS)
-MODULES = memory variant stdexcept vector string fstream sstream map iostream functional
+MODULES = memory variant stdexcept vector string fstream sstream map iostream functional \
+	array utility cstdlib ctime
 
 ARGS =
 
@@ -67,6 +72,11 @@ all: $(TARGET)
 code/abilityargs.o: code/types.o
 code/ability.o: code/abilityargs.o
 code/ability-impl.o: code/ability.o
+
+code/link-impl.o: code/link.o
+
+code/player.o: code/ability.o code/link.o
+code/player-impl.o: code/player.o
 
 code/linkboostability.o: code/ability.o
 code/linkboostability-impl.o: code/linkboostability.o
@@ -104,7 +114,7 @@ code/abilityfactory-impl.o: \
   code/teleportability.o \
   code/firewallability.o
 
-code/main.o: code/ability.o
+code/main.o: code/ability.o code/abilityfactory.o
 
 $(TARGET): $(MODULEDIR) $(OBJ)
 	@$(CXX) $(CXXFLAGS) -g $(OBJ) -o $@

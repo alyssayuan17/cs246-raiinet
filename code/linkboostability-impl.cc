@@ -1,5 +1,12 @@
 module linkboostability;
 
-LinkBoostAbility::LinkBoostAbility() {}
+char LinkBoostAbility::code() const { return 'L'; }
 
-LinkBoostAbility::~LinkBoostAbility() {}
+bool LinkBoostAbility::validate(GameContext &, AbilityArgs &args) {
+    return args.hasLinkId;
+}
+
+bool LinkBoostAbility::apply(GameContext &, AbilityArgs &) {
+    // TODO: call into Game to boost the owned link.
+    return false;
+}

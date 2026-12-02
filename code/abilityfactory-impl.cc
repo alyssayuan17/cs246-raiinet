@@ -11,19 +11,26 @@ import firewallability;
 
 import <memory>;
 
-AbilityFactory::AbilityFactory() {
-    registry.emplace('L', [] { return std::make_unique<LinkBoostAbility>(); });
-    registry.emplace('D', [] { return std::make_unique<DownloadAbility>(); });
-    registry.emplace('S', [] { return std::make_unique<ScanAbility>(); });
-    registry.emplace('P', [] { return std::make_unique<PolarizeAbility>(); });
-    registry.emplace('H', [] { return std::make_unique<HideAbility>(); });
-    registry.emplace('I', [] { return std::make_unique<IceAbility>(); });
-    registry.emplace('T', [] { return std::make_unique<TeleportAbility>(); });
-    registry.emplace('F', [] { return std::make_unique<FirewallAbility>(); });
+std::unique_ptr<Ability> AbilityFactory::create(char code) const {
+    switch (code) {
+        case 'L':
+            return std::unique_ptr<Ability>{new LinkBoostAbility{}};
+        case 'D':
+            return std::unique_ptr<Ability>{new DownloadAbility{}};
+        case 'S':
+            return std::unique_ptr<Ability>{new ScanAbility{}};
+        case 'P':
+            return std::unique_ptr<Ability>{new PolarizeAbility{}};
+        case 'H':
+            return std::unique_ptr<Ability>{new HideAbility{}};
+        case 'I':
+            return std::unique_ptr<Ability>{new IceAbility{}};
+        case 'T':
+            return std::unique_ptr<Ability>{new TeleportAbility{}};
+        case 'F':
+            return std::unique_ptr<Ability>{new FirewallAbility{}};
+        default:
+            return nullptr;
+    }
 }
 
-std::unique_ptr<Ability> AbilityFactory::create(char code) const {
-    auto it = registry.find(code);
-    if (it == registry.end()) return nullptr;
-    return (it->second)();
-}

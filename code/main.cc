@@ -1,12 +1,21 @@
 import <iostream>;
+import <sstream>;
 import <string>;
 
 import ability;
+import abilityfactory;
 
 int main() {
-    std::string command;
+    AbilityFactory abilityFactory;
+    std::string line;
 
-    while (std::getline(std::cin, command)) {
+    while (std::getline(std::cin, line)) {
+        std::istringstream iss{line};
+        std::string command;
+        iss >> command;
+
+        if (command == "") continue;
+
         if (command == "quit") {
             break;
         }
@@ -33,6 +42,22 @@ int main() {
                 "Abilities: 5\n"
                 "A: ? B: ? C: ? D: ?\n"
                 "E: ? F: ? G: ? H: ?\n";
+        } else if (command == "ability") {
+            char code = '\0';
+            iss >> code;
+
+            if (code == '\0') {
+                std::cout << "Usage: ability <code>\n";
+                continue;
+            }
+
+            auto ability = abilityFactory.create(code);
+            if (!ability) {
+                std::cout << "Invalid ability code\n";
+                continue;
+            }
+
+            std::cout << "Created ability " << ability->code() << "\n";
         } else {
             std::cout << "Unknown command\n";
         }
