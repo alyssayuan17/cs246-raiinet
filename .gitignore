@@ -1,0 +1,13 @@
+# Build outputs
+main
+*.o
+*.dSYM/
+
+# GCC modules cache
+/gcm.cache/
+
+# Local-only helper scripts
+sync.sh
+
+# Optional: don\x27t version large course PDFs
+project/*.pdf

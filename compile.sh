@@ -10,21 +10,34 @@
 
 set -euo pipefail
 
-cxx="${CXX:-g++-15}"
-cxxflags="${CXXFLAGS:- -std=c++20 -fmodules-ts -Wall -g}"
+if [[ "$(uname -s)" == "Darwin" ]]; then
+  # macOS: use Apple clang by default.
+  cxx="${CXX:-c++}"
+  cxxflags="${CXXFLAGS:--std=c++20 -Wall -g}"
+  cxxh=""
+else
+  # Linux/Waterloo: prefer CS246 wrappers if available.
+  cxx="${CXX:-g++20}"
+  cxxflags="${CXXFLAGS:--std=c++20 -fmodules-ts -Wall -g}"
+  cxxh="${CXXH:-g++20h}"
+fi
 
 if [ $# -lt 1 ]; then
   echo "Usage:  $0 list-filename [output-name [linkage flags]]" 1>&2
   exit 1
 fi
 
-if [ -e "syslibs.txt" ]; then
+if [[ "$(uname -s)" != "Darwin" ]] && [ -e "syslibs.txt" ]; then
   mkdir -p gcm.cache
   while read -r x; do
     [ -z "$x" ] && continue
-    if ! find gcm.cache -name "${x}.gcm" -print -quit | grep -q .; then
-      echo $cxx $cxxflags -x c++-system-header -c $x
-      $cxx $cxxflags -x c++-system-header -c $x
+
+    if command -v "$cxxh" >/dev/null 2>&1; then
+      echo "$cxxh" "$x"
+      "$cxxh" "$x"
+    else
+      echo "$cxx" $cxxflags -x c++-system-header -c "$x"
+      "$cxx" $cxxflags -x c++-system-header -c "$x"
     fi
   done < "syslibs.txt"
 fi
@@ -40,9 +53,9 @@ fi
 
 while read -r x; do
   [ -z "$x" ] && continue
-  echo $cxx $cxxflags -c $x
-  $cxx $cxxflags -c $x
+  echo "$cxx" $cxxflags -c "$x"
+  "$cxx" $cxxflags -c "$x"
 done < "$1"
 
-echo $cxx *.o $name $link
+echo "$cxx" *.o $name $link
 $cxx *.o $name $link

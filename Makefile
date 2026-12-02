@@ -17,11 +17,22 @@ ARGS =
 
 # =============================================================================
 
-# Prefer the course toolchain if installed; override with `make CXX=...`
-CXX ?= g++-15
-CXXFLAGS ?= -fno-elide-constructors -Wall -std=c++20 -fmodules-ts
+UNAME_S := $(shell uname -s)
 
-MODULEDIR = gcm.cache
+# Defaults:
+# - macOS: use Apple clang (works with macOS headers out of the box)
+# - Linux/Waterloo: prefer the CS246 wrappers (`g++20`, `g++20h`) if available.
+ifeq ($(UNAME_S),Darwin)
+CXX ?= c++
+CXXFLAGS ?= -Wall -std=c++20
+MODULEDIR :=
+else
+CXX ?= g++20
+CXXH ?= g++20h
+CXXFLAGS ?= -fno-elide-constructors -Wall -std=c++20 -fmodules-ts
+MODULEDIR ?= gcm.cache
+HAVE_CXXH := $(shell command -v $(CXXH) >/dev/null 2>&1 && echo yes || echo no)
+endif
 
 .PHONY: all run clean
 
@@ -30,8 +41,14 @@ all: $(TARGET)
 $(TARGET): $(SRC) $(MODULEDIR)
 	@$(CXX) $(CXXFLAGS) -g $(SRC) -o $@
 
+ifneq ($(MODULEDIR),)
 $(MODULEDIR):
-	@$(CXX) $(CXXFLAGS) -c -x c++-system-header $(MODULES)
+	@if [ "$(HAVE_CXXH)" = "yes" ]; then \
+		$(CXXH) $(MODULES); \
+	else \
+		$(CXX) $(CXXFLAGS) -c -x c++-system-header $(MODULES); \
+	fi
+endif
 
 run: $(TARGET)
 	@./$(TARGET) $(ARGS)
