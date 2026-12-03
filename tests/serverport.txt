@@ -1,0 +1,14 @@
+move e down
+move E right
+move e down
+move H up
+move e down
+move H down
+move e down
+move H up
+move e down
+move H down
+move e down
+move H up
+move d up
+quit

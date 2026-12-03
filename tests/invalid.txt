@@ -1,0 +1,9 @@
+mvoe a down
+move a sideways
+move z down
+move a
+ability 9
+ability 1 a b c d
+abilities extra
+board
+quit

@@ -170,8 +170,11 @@ bool Game::canPlaceFirewall(Position pos) const {
     return cell.isEmpty() && !cell.hasEffects();
 }
 
+// unique_ptr<CellEffect>{new ...} rather than make_unique<FirewallEffect>:
+// the school's GCC 13 fails on a unique_ptr<FirewallEffect> made outside the
+// firewalleffect module. board-impl.cc does the same for server ports.
 void Game::placeFirewall(Position pos) {
-    board.cellAt(pos).addEffect(make_unique<FirewallEffect>(current));
+    board.cellAt(pos).addEffect(unique_ptr<CellEffect>{new FirewallEffect{current}});
 }
 
 bool Game::useAbility(int slot, const AbilityArgs &args) {

@@ -1,0 +1,10 @@
+ability 1 A
+ability 1 a
+move a down
+move A up
+move a down
+move A right
+move a down
+move H up
+move a down
+quit

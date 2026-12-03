@@ -1,0 +1,16 @@
+ability 1 5 4
+move a down
+move E up
+ability 2 6 5
+move a down
+move F up
+move a down
+move G up
+move a down
+move G left
+move b down
+move H up
+move b down
+move H left
+move b down
+move H left

@@ -1,0 +1,4 @@
+ability 4 a
+ability 4 E
+move a down
+quit

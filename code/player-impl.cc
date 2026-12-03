@@ -2,6 +2,7 @@ module player;
 
 import <memory>;
 import <vector>;
+import <string>;
 import <utility>;
 
 using namespace std;

@@ -1,0 +1,7 @@
+move d down
+move D up
+move d down
+move H up
+move d down
+move D up
+quit

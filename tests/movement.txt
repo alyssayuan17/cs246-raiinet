@@ -1,0 +1,9 @@
+move A up
+move a up
+move a left
+move a right
+move c right
+move d down
+move D down
+move D up
+quit

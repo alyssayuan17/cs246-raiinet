@@ -2,6 +2,7 @@ export module player;
 
 import <memory>;
 import <vector>;
+import <string>;
 
 import ability;
 import types;
@@ -14,7 +15,7 @@ export class Player {
     int playerIndex; // 0 = P1, 1 = P2
     int downloadedData = 0;
     int downloadedVirus = 0;
-    std::vector<char> abilityCodes;   // abilityCodes[slot] is that card's letter
+    std::string abilityCodes;   // abilityCodes[slot] is that card's letter
 
     std::vector<std::unique_ptr<Link>> links;
     std::vector<std::unique_ptr<Ability>> abilities;   // nullptr once used

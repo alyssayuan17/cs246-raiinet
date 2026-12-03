@@ -1,0 +1,9 @@
+move c down
+move C up
+move c down
+move C up
+move c down
+move H up
+move c down
+move C up
+quit

@@ -1,0 +1,4 @@
+ability 3 a
+ability 3 C
+move a down
+quit

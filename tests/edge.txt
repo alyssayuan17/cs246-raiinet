@@ -1,0 +1,16 @@
+move a down
+move A up
+move a down
+move A right
+move a down
+move H up
+move a down
+move H down
+move a down
+move H up
+move a down
+move H down
+move a down
+move H up
+move a down
+quit
