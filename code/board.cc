@@ -27,8 +27,8 @@ export class Board {
 
     bool isOnBoard(Position pos) const;
 
-    // True if pos is just off the edge that the given player may move
-    // links off of (the edge the opponent's links started on).
+    // True if pos is past the edge that the given player may move links
+    // off of (the edge the opponent's links started on).
     bool isExitFor(Position pos, int player) const;
 
     // Throws std::out_of_range if pos is not on the board.

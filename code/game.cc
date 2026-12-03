@@ -3,33 +3,58 @@ export module game;
 import <string>;
 import <array>;
 import ability;
-import player;
-import link;
 import subject;
 import types;
 import options;
+import board;
+import player;
+import link;
 
-// Game owns the players and provides the context for their abilities.
+// Game: Model: owns board and players, enforces rules, notifies displays.
+// PLACEHOLDER parts are marked in game-impl.cc.
 export class Game : public Subject, private GameContext {
-    std::array<Player, 2> players;
-    int current = 0;
+    Board board;
+    std::array<Player, 2> players;         // index 0 is player 1
+    int current = 0;                      // index of the player whose turn it is
+    int winnerIndex = -1;                 // -1 until someone wins
+
     bool abilityUsedThisTurn = false;
 
     int currentPlayerIndex() const override;
     Link *findLinkById(char id) override;
 
+    // Ends the current player's turn and passes it to the next player.
+    void endTurn();
+
   public:
     // Sets up the board and players from the command-line settings.
+    // Throws std::invalid_argument if a link file is missing or invalid.
     explicit Game(const Options &options);
     ~Game() override;
 
     // From uml.pdf.
+    // Moves the current player's link id one step (two if boosted) in dir,
+    // then handles exits, server ports, firewalls, and battles and ends the
+    // turn. Returns false, changing nothing, if the move is illegal.
     bool move(char id, Direction dir);
     bool useAbility(int slot, const AbilityArgs &args);
 
+    // From uml.pdf (players are indices, as in Link::getOwner()).
+    // Player `by` downloads link: it leaves the board (if on it), is
+    // revealed, and counts toward by's downloads. Also checks for a winner.
+    // Abilities such as Download can call this too.
+    void download(int by, Link &link);
+
+    // Not in uml.pdf: needed by Controller, so add to uml-final.pdf.
     std::string abilityName(int slot) const;
     bool abilityUsed(int slot) const;
     void redraw();
     bool isOver() const;
     int winner() const;
+
+    // Not in uml.pdf: what the displays read, so add to uml-final.pdf.
+    int currentPlayer() const;
+    int playerCount() const;
+    const Board &getBoard() const;
+    const Player &getPlayer(int index) const;
 };

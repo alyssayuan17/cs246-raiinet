@@ -151,7 +151,7 @@ code/textdisplay-impl.o: code/textdisplay.o
 code/graphicsdisplay-impl.o: code/graphicsdisplay.o
 
 code/options-impl.o: code/options.o
-code/game.o: code/subject.o code/types.o code/options.o code/player.o
+code/game.o: code/subject.o code/types.o code/options.o code/player.o code/board.o
 code/game-impl.o: code/game.o code/abilityfactory.o
 code/controller.o: code/game.o
 code/controller-impl.o: code/controller.o
