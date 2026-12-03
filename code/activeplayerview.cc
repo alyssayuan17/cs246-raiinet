@@ -1,11 +1,10 @@
 export module activeplayerview;
 
 import viewpoint;
+import game;
 
 // ActivePlayerView: Viewpoint that always shows the current player's view (default).
-// Placeholder class; interface to be filled in from uml.pdf.
 export class ActivePlayerView : public Viewpoint {
   public:
-    ActivePlayerView();
-    ~ActivePlayerView() override;
+    int viewer(const Game &game) const override;
 };

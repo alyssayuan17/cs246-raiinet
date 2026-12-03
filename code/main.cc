@@ -2,6 +2,9 @@ import <iostream>;
 import <string>;
 import <vector>;
 import <stdexcept>;
+import <memory>;
+import textdisplay;
+import activeplayerview;
 import options;
 import game;
 import controller;
@@ -19,10 +22,12 @@ int main(int argc, char *argv[]) {
         Options options = parseOptions(args);
         Game game{options};
 
-        // PLACEHOLDER - expected to change. Owner: Karen (displays).
-        // TODO: create TextDisplay (and GraphicsDisplay if options.graphics)
-        // and attach them to game.
+        // Attaches itself to game. Created after game, so it is destroyed first.
+        TextDisplay text{game, make_unique<ActivePlayerView>(), cout};
 
+        // PLACEHOLDER - expected to change. Owner: Karen (GraphicsDisplay).
+        // TODO: if options.graphics, create a GraphicsDisplay the same way.
+        
         Controller controller{game, cout, cout};
         controller.run(cin);
     } catch (invalid_argument &e) {

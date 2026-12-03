@@ -52,4 +52,5 @@ export class Game : public Subject {
     int playerCount() const;
     const Board &getBoard() const;
     const Player &getPlayer(int index) const;
+    int abilitiesLeft(int player) const;
 };

@@ -129,14 +129,14 @@ void Game::download(int by, Link &link) {
 
 // Counts down freezes on the mover's links (Ice lasts for the owner's
 // turns), then passes the turn on.
-// TODO (Karen): call notify() here once Subject has it, so the displays
-// redraw after every move.
+// The displays redraw after every move.
 void Game::endTurn() {
     for (int i = 0; i < LinksPerPlayer; ++i) {
         Link *link = players[current]->findOwnedLink(linkIdFor(current, i));
         if (link) link->tickTurn();
     }
     current = (current + 1) % players.size();
+    notify();
 }
 
 // PLACEHOLDER - expected to change. Owner: Alyssa (abilities).
@@ -164,11 +164,9 @@ bool Game::abilityUsed(int slot) const {
     return false;
 }
 
-// PLACEHOLDER - expected to change. Owner: Karen (displays).
-// TODO: replace body with notify() once Subject has it.
 // Controller relies on: every attached display is redrawn.
 void Game::redraw() {
-    cout << "[stub] board" << endl;
+    notify();
 }
 
 // Controller relies on: true as soon as the game has been won.
@@ -185,3 +183,10 @@ int Game::playerCount() const { return players.size(); }
 const Board &Game::getBoard() const { return board; }
 
 const Player &Game::getPlayer(int index) const { return *players[index]; }
+
+// PLACEHOLDER - expected to change. Owner: Alyssa (abilities).
+// TODO: count this player's unused cards once Player has them.
+// Displays rely on: a count from 0 to 5.
+int Game::abilitiesLeft(int player) const {
+    return AbilitiesPerPlayer;
+}

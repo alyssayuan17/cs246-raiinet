@@ -1,9 +1,10 @@
 export module viewpoint;
 
-// Viewpoint: Strategy deciding which player's point of view a display shows.
-// Placeholder class; interface to be filled in from uml.pdf.
+import game;
+
+// Viewpoint returns which player's pov a display shows
 export class Viewpoint {
   public:
-    Viewpoint();
     virtual ~Viewpoint();
+    virtual int viewer(const Game &game) const = 0;
 };
