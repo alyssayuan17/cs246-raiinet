@@ -3,6 +3,8 @@ module cell;
 import <memory>;
 import <vector>;
 
+using namespace std;
+
 Link *Cell::getOccupant() const { return occupant; }
 
 bool Cell::isEmpty() const { return occupant == nullptr; }
@@ -11,8 +13,8 @@ void Cell::setOccupant(Link *link) { occupant = link; }
 
 void Cell::clearOccupant() { occupant = nullptr; }
 
-void Cell::addEffect(std::unique_ptr<CellEffect> effect) {
-    effects.push_back(std::move(effect));
+void Cell::addEffect(unique_ptr<CellEffect> effect) {
+    effects.push_back(move(effect));
 }
 
 void Cell::clearEffectsOf(int player) {
@@ -27,7 +29,7 @@ void Cell::clearEffectsOf(int player) {
 
 bool Cell::hasEffects() const { return !effects.empty(); }
 
-const std::vector<std::unique_ptr<CellEffect>> &Cell::getEffects() const {
+const vector<unique_ptr<CellEffect>> &Cell::getEffects() const {
     return effects;
 }
 

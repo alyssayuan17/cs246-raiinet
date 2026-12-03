@@ -5,19 +5,21 @@ import <memory>;
 import <stdexcept>;
 import serverporteffect;
 
+using namespace std;
+
 Board::Board() : rows{DefaultSize}, cols{DefaultSize} {
     for (int r = 0; r < rows; ++r) {
-        cells.push_back(std::vector<Cell>{});
+        cells.push_back(vector<Cell>{});
         for (int c = 0; c < cols; ++c) cells[r].push_back(Cell{});
     }
 
     // Server ports: the middle two squares of each player's home row.
     int left = cols / 2 - 1;
     int right = cols / 2;
-    cells[0][left].addEffect(std::make_unique<ServerPortEffect>(0));
-    cells[0][right].addEffect(std::make_unique<ServerPortEffect>(0));
-    cells[rows - 1][left].addEffect(std::make_unique<ServerPortEffect>(1));
-    cells[rows - 1][right].addEffect(std::make_unique<ServerPortEffect>(1));
+    cells[0][left].addEffect(make_unique<ServerPortEffect>(0));
+    cells[0][right].addEffect(make_unique<ServerPortEffect>(0));
+    cells[rows - 1][left].addEffect(make_unique<ServerPortEffect>(1));
+    cells[rows - 1][right].addEffect(make_unique<ServerPortEffect>(1));
 }
 
 int Board::getRows() const { return rows; }
@@ -30,23 +32,25 @@ bool Board::isOnBoard(Position pos) const {
 
 bool Board::isExitFor(Position pos, int player) const {
     if (pos.col < 0 || pos.col >= cols) return false;
-    if (player == 0) return pos.row == rows;   // off the bottom edge
-    return pos.row == -1;                      // off the top edge
+    // >= and < rather than ==, so a boosted link that moves two squares
+    // from the last row still leaves the board.
+    if (player == 0) return pos.row >= rows;   // off the bottom edge
+    return pos.row < 0;                        // off the top edge
 }
 
 Cell &Board::cellAt(Position pos) {
-    if (!isOnBoard(pos)) throw std::out_of_range{"position is off the board"};
+    if (!isOnBoard(pos)) throw out_of_range{"position is off the board"};
     return cells[pos.row][pos.col];
 }
 
 const Cell &Board::cellAt(Position pos) const {
-    if (!isOnBoard(pos)) throw std::out_of_range{"position is off the board"};
+    if (!isOnBoard(pos)) throw out_of_range{"position is off the board"};
     return cells[pos.row][pos.col];
 }
 
 void Board::placeLink(Link *link, Position pos) {
     Cell &cell = cellAt(pos);
-    if (!cell.isEmpty()) throw std::invalid_argument{"cell is already occupied"};
+    if (!cell.isEmpty()) throw invalid_argument{"cell is already occupied"};
     cell.setOccupant(link);
 }
 
@@ -76,7 +80,7 @@ Position Board::startPosition(int player, int index) const {
     return Position{onPort ? innerRow : homeRow, index};
 }
 
-void Board::placeStartingLinks(int player, const std::vector<Link *> &links) {
+void Board::placeStartingLinks(int player, const vector<Link *> &links) {
     for (int i = 0; i < static_cast<int>(links.size()); ++i) {
         placeLink(links[i], startPosition(player, i));
     }
