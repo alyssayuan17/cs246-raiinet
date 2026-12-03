@@ -141,12 +141,15 @@ code/board.o: code/types.o code/cell.o code/link.o
 code/board-impl.o: code/board.o code/serverporteffect.o
 
 code/observer-impl.o: code/observer.o
+code/subject.o: code/observer.o
 code/subject-impl.o: code/subject.o
+code/viewpoint.o: code/game.o
 code/viewpoint-impl.o: code/viewpoint.o
 code/activeplayerview.o code/fixedplayerview.o: code/viewpoint.o
 code/activeplayerview-impl.o: code/activeplayerview.o
 code/fixedplayerview-impl.o: code/fixedplayerview.o
-code/textdisplay.o code/graphicsdisplay.o: code/observer.o
+code/textdisplay.o: code/observer.o code/viewpoint.o code/game.o
+code/graphicsdisplay.o: code/observer.o
 code/textdisplay-impl.o: code/textdisplay.o
 code/graphicsdisplay-impl.o: code/graphicsdisplay.o
 
@@ -155,7 +158,7 @@ code/game.o: code/subject.o code/types.o code/options.o code/player.o code/board
 code/game-impl.o: code/game.o code/abilityfactory.o
 code/controller.o: code/game.o
 code/controller-impl.o: code/controller.o
-code/main.o: code/options.o code/game.o code/controller.o
+code/main.o: code/options.o code/game.o code/controller.o code/textdisplay.o code/activeplayerview.o
 
 $(TARGET): $(OBJ)
 	@$(CXX) $(CPPFLAGS) $(CXXFLAGS) -g $(OBJ) -o $@

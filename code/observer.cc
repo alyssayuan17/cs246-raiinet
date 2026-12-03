@@ -1,9 +1,9 @@
 export module observer;
 
-// Observer: Abstract observer; displays implement update(Game&).
-// Placeholder class; interface to be filled in from uml.pdf.
+// Observer redraws displays when the Game changes
+// changed from uml update(&Game) --> update()
 export class Observer {
   public:
-    Observer();
+    virtual void update() = 0;
     virtual ~Observer();
 };

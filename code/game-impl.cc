@@ -140,8 +140,7 @@ void Game::download(int by, Link &link) {
 
 // Counts down freezes on the mover's links (Ice lasts for the owner's
 // turns), then passes the turn on.
-// TODO (Karen): call notify() here once Subject has it, so the displays
-// redraw after every move.
+// The displays redraw after every move.
 void Game::endTurn() {
     for (int i = 0; i < LinksPerPlayer; ++i) {
         Link *link = players[current].findOwnedLink(linkIdFor(current, i));
@@ -149,6 +148,7 @@ void Game::endTurn() {
     }
     current = (current + 1) % players.size();
     abilityUsedThisTurn = false;
+    notify();
 }
 
 int Game::currentPlayerIndex() const { return current; }
@@ -166,6 +166,7 @@ bool Game::useAbility(int slot, const AbilityArgs &args) {
     if (isOver() || slot < 1 || slot > AbilitiesPerPlayer || abilityUsedThisTurn) return false;
     AbilityArgs target = args;
     abilityUsedThisTurn = players[current].useAbility(slot - 1, *this, target);
+    if (abilityUsedThisTurn) notify();
     return abilityUsedThisTurn;
 }
 
@@ -189,11 +190,9 @@ bool Game::abilityUsed(int slot) const {
            !players[current].hasAbility(slot - 1);
 }
 
-// PLACEHOLDER - expected to change. Owner: Karen (displays).
-// TODO: replace body with notify() once Subject has it.
 // Controller relies on: every attached display is redrawn.
 void Game::redraw() {
-    cout << "[stub] board" << endl;
+    notify();
 }
 
 // Controller relies on: true as soon as the game has been won.
@@ -210,3 +209,12 @@ int Game::playerCount() const { return players.size(); }
 const Board &Game::getBoard() const { return board; }
 
 const Player &Game::getPlayer(int index) const { return players[index]; }
+
+int Game::abilitiesLeft(int player) const {
+    const auto &owner = players[player];
+    int remaining = 0;
+    for (int slot = 0; slot < AbilitiesPerPlayer; ++slot) {
+        if (owner.hasAbility(slot)) ++remaining;
+    }
+    return remaining;
+}

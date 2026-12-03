@@ -1,5 +1,9 @@
 module fixedplayerview;
 
-FixedPlayerView::FixedPlayerView() {}
+import game;
 
-FixedPlayerView::~FixedPlayerView() {}
+FixedPlayerView::FixedPlayerView(int player) : player{player} {}
+
+int FixedPlayerView::viewer(const Game &) const {
+    return player;
+}

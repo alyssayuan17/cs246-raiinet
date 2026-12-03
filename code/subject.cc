@@ -1,9 +1,17 @@
 export module subject;
 
+import <vector>;
+import observer;
+
 // Subject: Holds attached observers and notifies them when state changes.
-// Placeholder class; interface to be filled in from uml.pdf.
 export class Subject {
+    std::vector<Observer *> observers;
+
   public:
-    Subject();
     virtual ~Subject();
+    void attach(Observer *o);
+    void detach(Observer *o);
+
+  protected:
+    void notify();
 };

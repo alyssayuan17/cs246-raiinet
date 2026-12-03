@@ -1,5 +1,7 @@
 module activeplayerview;
 
-ActivePlayerView::ActivePlayerView() {}
+import game;
 
-ActivePlayerView::~ActivePlayerView() {}
+int ActivePlayerView::viewer(const Game &game) const {
+    return game.currentPlayer();
+}
