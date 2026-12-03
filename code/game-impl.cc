@@ -4,7 +4,6 @@ import <iostream>; // TODO: remove with the [stub] lines. Game should not print.
 import <string>;
 import <vector>;
 import <memory>;
-import <array>;
 import <utility>;
 
 import ability;
@@ -24,9 +23,9 @@ Player makePlayer(int index, const Options &options) {
     const auto &order = options.abilities.at(index);
     checkAbilityOrder(order, KnownAbilities);
     AbilityFactory factory;
-    array<unique_ptr<Ability>, AbilitiesPerPlayer> abilities;
+    vector<unique_ptr<Ability>> abilities;
     for (int slot = 0; slot < AbilitiesPerPlayer; ++slot) {
-        abilities[slot] = factory.create(order[slot]);
+        abilities.push_back(factory.create(order[slot]));
     }
 
     const auto &path = options.linkFiles.at(index);
@@ -35,8 +34,9 @@ Player makePlayer(int index, const Options &options) {
 }
 }
 
-Game::Game(const Options &options)
-    : players{makePlayer(0, options), makePlayer(1, options)} {
+Game::Game(const Options &options) {
+    players.push_back(makePlayer(0, options));
+    players.push_back(makePlayer(1, options));
     for (auto &player : players) {
         const int index = player.getPlayerIndex();
         vector<Link *> startingLinks;

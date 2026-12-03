@@ -11,25 +11,26 @@ import iceability;
 import teleportability;
 import firewallability;
 
+using namespace std;
 
-std::unique_ptr<Ability> AbilityFactory::create(char code) const {
+unique_ptr<Ability> AbilityFactory::create(char code) const {
     switch (code) {
         case 'L':
-            return std::unique_ptr<Ability>{new LinkBoostAbility{}};
+            return unique_ptr<Ability>{new LinkBoostAbility{}};
         case 'D':
-            return std::unique_ptr<Ability>{new DownloadAbility{}};
+            return unique_ptr<Ability>{new DownloadAbility{}};
         case 'S':
-            return std::unique_ptr<Ability>{new ScanAbility{}};
+            return unique_ptr<Ability>{new ScanAbility{}};
         case 'P':
-            return std::unique_ptr<Ability>{new PolarizeAbility{}};
+            return unique_ptr<Ability>{new PolarizeAbility{}};
         case 'H':
-            return std::unique_ptr<Ability>{new HideAbility{}};
+            return unique_ptr<Ability>{new HideAbility{}};
         case 'I':
-            return std::unique_ptr<Ability>{new IceAbility{}};
+            return unique_ptr<Ability>{new IceAbility{}};
         case 'T':
-            return std::unique_ptr<Ability>{new TeleportAbility{}};
+            return unique_ptr<Ability>{new TeleportAbility{}};
         case 'F':
-            return std::unique_ptr<Ability>{new FirewallAbility{}};
+            return unique_ptr<Ability>{new FirewallAbility{}};
         default:
             return nullptr;
     }

@@ -1,6 +1,5 @@
 export module player;
 
-import <array>;
 import <memory>;
 import <vector>;
 
@@ -15,14 +14,14 @@ export class Player {
     int playerIndex; // 0 = P1, 1 = P2
     int downloadedData = 0;
     int downloadedVirus = 0;
-    std::array<char, 5> abilityCodes{};
+    std::vector<char> abilityCodes;   // abilityCodes[slot] is that card's letter
 
     std::vector<std::unique_ptr<Link>> links;
-    std::array<std::unique_ptr<Ability>, 5> abilities;
+    std::vector<std::unique_ptr<Ability>> abilities;   // nullptr once used
 
   public:
     Player(int playerIndex, std::vector<std::unique_ptr<Link>> links,
-           std::array<std::unique_ptr<Ability>, 5> abilities);
+           std::vector<std::unique_ptr<Ability>> abilities);
 
     int getPlayerIndex() const;
 

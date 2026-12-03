@@ -1,7 +1,7 @@
 export module game;
 
 import <string>;
-import <array>;
+import <vector>;
 
 import ability;
 import subject;
@@ -15,7 +15,7 @@ import link;
 // PLACEHOLDER parts are marked in game-impl.cc.
 export class Game : public Subject, private GameContext {
     Board board;
-    std::array<Player, 2> players;         // index 0 is player 1
+    std::vector<Player> players;          // index 0 is player 1
     int current = 0;                      // index of the player whose turn it is
     int winnerIndex = -1;                 // -1 until someone wins
 

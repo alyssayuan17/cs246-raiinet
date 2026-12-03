@@ -1,15 +1,16 @@
 module player;
 
-import <array>;
 import <memory>;
 import <vector>;
 import <utility>;
 
-Player::Player(int playerIndex, std::vector<std::unique_ptr<Link>> links,
-               std::array<std::unique_ptr<Ability>, 5> abilities)
-    : playerIndex{playerIndex}, links{std::move(links)}, abilities{std::move(abilities)} {
-    for (int slot = 0; slot < static_cast<int>(this->abilities.size()); ++slot) {
-        if (this->abilities[slot]) abilityCodes[slot] = this->abilities[slot]->code();
+using namespace std;
+
+Player::Player(int playerIndex, vector<unique_ptr<Link>> links,
+               vector<unique_ptr<Ability>> abilities)
+    : playerIndex{playerIndex}, links{move(links)}, abilities{move(abilities)} {
+    for (auto &ability : this->abilities) {
+        abilityCodes.push_back(ability ? ability->code() : '\0');
     }
 }
 
