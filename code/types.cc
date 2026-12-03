@@ -1,5 +1,9 @@
 export module types;
 
+export enum class PlayerId { P1, P2 };
+
+export enum class LinkType { Data, Virus };
+
 // Small shared types named in uml.pdf (Direction, Position, AbilityArgs).
 
 export enum class Direction { Up, Down, Left, Right };
@@ -12,12 +16,15 @@ export struct Position {
 
 // The target typed after "ability <N>". Each Ability checks that it got
 // the kind of target it needs.
-// PLACEHOLDER - expected to change. Owner: Alyssa (abilities).
-// TODO: add fields if a new ability needs a different kind of target.
-// Controller relies on: these four fields.
 export struct AbilityArgs {
     bool hasLink = false;
-    char link = ' ';
+    char link = '\0';
     bool hasPos = false;
     Position pos{0, 0};
+
+    bool hasDir = false;
+    Direction dir = Direction::Up;
+
+    bool hasPos2 = false;
+    Position pos2{0, 0};
 };

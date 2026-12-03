@@ -1,9 +1,18 @@
 export module abilityfactory;
 
-// AbilityFactory: Registry mapping ability letters to builders for each Ability subclass.
-// Placeholder class; interface to be filled in from uml.pdf.
+import <memory>;
+
+import ability;
+
+// AbilityFactory: Creates Ability objects from their letter code.
+//
+// Note: We intentionally avoid a std::map<std::function<...>> registry here.
+// GCC 13 has known internal compiler errors with some combinations of
+// modules + lambdas + comdat emission. A simple switch keeps the build
+// stable on the Waterloo toolchain.
 export class AbilityFactory {
   public:
-    AbilityFactory();
-    ~AbilityFactory();
+    AbilityFactory() = default;
+
+    std::unique_ptr<Ability> create(char code) const;
 };

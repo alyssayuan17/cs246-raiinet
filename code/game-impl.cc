@@ -4,6 +4,11 @@ import <iostream>; // TODO: remove with the [stub] lines. Game should not print.
 import <string>;
 import <vector>;
 import <memory>;
+import <array>;
+import <utility>;
+
+import ability;
+import abilityfactory;
 import types;
 import options;
 import board;
@@ -14,24 +19,31 @@ import link;
 
 using namespace std;
 
-// Each player's links come from their -link file, or a random order if
-// none was given.
-// main relies on: throws invalid_argument if setup fails, e.g. a bad link file.
-// TODO (Alyssa): build ability cards from options.abilities and pass them
-// to Player once her Player is merged.
-Game::Game(const Options &options) {
-    for (int p = 0; p < static_cast<int>(options.linkFiles.size()); ++p) {
-        vector<LinkSpec> specs = options.linkFiles[p] == ""
-                                     ? randomLinkSpecs()
-                                     : readLinkFile(options.linkFiles[p]);
-        vector<unique_ptr<Link>> links = createLinks(p, specs);
+namespace {
+Player makePlayer(int index, const Options &options) {
+    const auto &order = options.abilities.at(index);
+    checkAbilityOrder(order, KnownAbilities);
+    AbilityFactory factory;
+    array<unique_ptr<Ability>, AbilitiesPerPlayer> abilities;
+    for (int slot = 0; slot < AbilitiesPerPlayer; ++slot) {
+        abilities[slot] = factory.create(order[slot]);
+    }
 
-        vector<Link *> onBoard;   // non-owning, for placing on the board
-        for (auto &link : links) onBoard.push_back(link.get());
-        board.placeStartingLinks(p, onBoard);
+    const auto &path = options.linkFiles.at(index);
+    auto specs = path.empty() ? randomLinkSpecs() : readLinkFile(path);
+    return Player{index, createLinks(index, specs), std::move(abilities)};
+}
+}
 
-        // std:: needed: inside Game, plain move() means Game::move.
-        players.push_back(make_unique<Player>(p, std::move(links)));
+Game::Game(const Options &options)
+    : players{makePlayer(0, options), makePlayer(1, options)} {
+    for (auto &player : players) {
+        const int index = player.getPlayerIndex();
+        vector<Link *> startingLinks;
+        for (int i = 0; i < LinksPerPlayer; ++i) {
+            startingLinks.push_back(player.findOwnedLink(linkIdFor(index, i)));
+        }
+        board.placeStartingLinks(index, startingLinks);
     }
 }
 
@@ -52,7 +64,7 @@ bool Game::move(char id, Direction dir) {
     if (isOver()) return false;
 
     // Must be one of the current player's links that is still on the board.
-    Link *link = players[current]->findOwnedLink(id);
+    Link *link = players[current].findOwnedLink(id);
     if (!link) return false;
     Position from;
     if (!board.find(*link, from)) return false;   // already downloaded
@@ -116,13 +128,13 @@ void Game::download(int by, Link &link) {
     Position pos;
     if (board.find(link, pos)) board.removeLink(pos);
     link.reveal();
-    players[by]->recordDownload(link);
+    players[by].recordDownload(link);
 
     // Four data wins; four viruses loses (the other player wins).
     if (winnerIndex != -1) return;
-    if (players[by]->getDownloadedData() >= 4) {
+    if (players[by].getDownloadedData() >= 4) {
         winnerIndex = by;
-    } else if (players[by]->getDownloadedVirus() >= 4) {
+    } else if (players[by].getDownloadedVirus() >= 4) {
         winnerIndex = (by + 1) % players.size();
     }
 }
@@ -132,36 +144,49 @@ void Game::download(int by, Link &link) {
 // The displays redraw after every move.
 void Game::endTurn() {
     for (int i = 0; i < LinksPerPlayer; ++i) {
-        Link *link = players[current]->findOwnedLink(linkIdFor(current, i));
+        Link *link = players[current].findOwnedLink(linkIdFor(current, i));
         if (link) link->tickTurn();
     }
     current = (current + 1) % players.size();
+    abilityUsedThisTurn = false;
     notify();
 }
 
-// PLACEHOLDER - expected to change. Owner: Alyssa (abilities).
-// TODO: call use() on the current player's card, allow one ability per turn.
-// Controller relies on: slot is 1 to 5; returns false if the card cannot be used.
+Link *Game::findLinkById(char id) {
+    for (auto &player : players) {
+        auto *link = player.findOwnedLink(id);
+        Position pos;
+        if (link && board.find(*link, pos)) return link;
+    }
+    return nullptr;
+}
+
 bool Game::useAbility(int slot, const AbilityArgs &args) {
-    cout << "[stub] ability " << slot;
-    if (args.hasLink) cout << " link " << args.link;
-    if (args.hasPos) cout << " square " << args.pos.row << " " << args.pos.col;
-    cout << endl;
-    return true;
+    if (isOver() || slot < 1 || slot > AbilitiesPerPlayer || abilityUsedThisTurn) return false;
+    AbilityArgs target = args;
+    abilityUsedThisTurn = players[current].useAbility(slot - 1, *this, target);
+    if (abilityUsedThisTurn) notify();
+    return abilityUsedThisTurn;
 }
 
-// PLACEHOLDER - expected to change. Owner: Alyssa (abilities command).
-// TODO: return the name of the current player's card.
-// Controller relies on: slot is 1 to 5; the name is ready to print.
 string Game::abilityName(int slot) const {
-    return "[stub] ability";
+    if (slot < 1 || slot > AbilitiesPerPlayer) return {};
+    switch (players[current].abilityCode(slot - 1)) {
+        case 'L': return "Link Boost";
+        case 'F': return "Firewall";
+        case 'D': return "Download";
+        case 'S': return "Scan";
+        case 'P': return "Polarize";
+        case 'H': return "Hide";
+        case 'I': return "Ice";
+        case 'T': return "Teleport";
+        default: return {};
+    }
 }
 
-// PLACEHOLDER - expected to change. Owner: Alyssa (abilities command).
-// TODO: check the current player's card.
-// Controller relies on: slot is 1 to 5; true if the card has been used.
 bool Game::abilityUsed(int slot) const {
-    return false;
+    return slot >= 1 && slot <= AbilitiesPerPlayer &&
+           !players[current].hasAbility(slot - 1);
 }
 
 // Controller relies on: every attached display is redrawn.
@@ -182,11 +207,13 @@ int Game::playerCount() const { return players.size(); }
 
 const Board &Game::getBoard() const { return board; }
 
-const Player &Game::getPlayer(int index) const { return *players[index]; }
+const Player &Game::getPlayer(int index) const { return players[index]; }
 
-// PLACEHOLDER - expected to change. Owner: Alyssa (abilities).
-// TODO: count this player's unused cards once Player has them.
-// Displays rely on: a count from 0 to 5.
 int Game::abilitiesLeft(int player) const {
-    return AbilitiesPerPlayer;
+    const auto &owner = players[player];
+    int remaining = 0;
+    for (int slot = 0; slot < AbilitiesPerPlayer; ++slot) {
+        if (owner.hasAbility(slot)) ++remaining;
+    }
+    return remaining;
 }

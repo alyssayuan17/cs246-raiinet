@@ -8,3 +8,5 @@ export class Viewpoint {
     virtual ~Viewpoint();
     virtual int viewer(const Game &game) const = 0;
 };
+
+Viewpoint::~Viewpoint() {}

@@ -6,6 +6,14 @@ import ability;
 // Placeholder class; interface to be filled in from uml.pdf.
 export class IceAbility : public Ability {
   public:
-    IceAbility();
+    IceAbility() = default;
     ~IceAbility() override;
+
+    char code() const override;
+
+  protected:
+    bool validate(GameContext &game, AbilityArgs &args) override;
+    bool apply(GameContext &game, AbilityArgs &args) override;
 };
+
+IceAbility::~IceAbility() {}

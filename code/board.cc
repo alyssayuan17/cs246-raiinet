@@ -1,6 +1,7 @@
 export module board;
 
 import <vector>;
+
 // Position is defined once in types.cc, since AbilityArgs needs it too.
 // export import: anything that imports board still gets Position.
 export import types;

@@ -1,5 +1,12 @@
 module iceability;
 
-IceAbility::IceAbility() {}
+char IceAbility::code() const { return 'I'; }
 
-IceAbility::~IceAbility() {}
+bool IceAbility::validate(GameContext &, AbilityArgs &args) {
+    return args.hasLink;
+}
+
+bool IceAbility::apply(GameContext &, AbilityArgs &) {
+    // TODO: call into Game to freeze the targeted opponent link.
+    return false;
+}

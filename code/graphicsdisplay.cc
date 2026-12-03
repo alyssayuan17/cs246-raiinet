@@ -9,3 +9,5 @@ export class GraphicsDisplay : public Observer {
     GraphicsDisplay();
     ~GraphicsDisplay() override;
 };
+
+GraphicsDisplay::~GraphicsDisplay() {}

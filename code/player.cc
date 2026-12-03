@@ -1,32 +1,40 @@
 export module player;
 
-import <vector>;
+import <array>;
 import <memory>;
+import <vector>;
+
+import ability;
+import types;
 import link;
 
+
 // Player: A player: owns links and ability cards, tracks downloads.
-//
-// STAND-IN - replace with Alyssa's version (origin/alyssa) when merging.
-// It has only the part of her interface that movement needs, with the same
-// names: findOwnedLink, recordDownload, getDownloadedData/Virus. Her
-// constructor also takes the ability cards; Game::Game will need to pass them.
+// Placeholder class; interface to be filled in from uml.pdf.
 export class Player {
-    int playerIndex;   // 0 = player 1, 1 = player 2
+    int playerIndex; // 0 = P1, 1 = P2
     int downloadedData = 0;
     int downloadedVirus = 0;
+    std::array<char, 5> abilityCodes{};
+
     std::vector<std::unique_ptr<Link>> links;
+    std::array<std::unique_ptr<Ability>, 5> abilities;
 
   public:
-    Player(int playerIndex, std::vector<std::unique_ptr<Link>> links);
+    Player(int playerIndex, std::vector<std::unique_ptr<Link>> links,
+           std::array<std::unique_ptr<Ability>, 5> abilities);
 
     int getPlayerIndex() const;
+
     int getDownloadedData() const;
     int getDownloadedVirus() const;
 
-    // The player's link with this ID, or nullptr if they have none.
     Link *findOwnedLink(char id);
     const Link *findOwnedLink(char id) const;
 
-    // Adds link to this player's download counts.
+    char abilityCode(int slot) const;
+    bool hasAbility(int slot) const;
+    bool useAbility(int slot, GameContext &game, AbilityArgs &args);
+
     void recordDownload(const Link &link);
 };

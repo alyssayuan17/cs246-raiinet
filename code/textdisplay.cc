@@ -22,3 +22,7 @@ export class TextDisplay : public Observer {
 
     void update() override;
 };
+
+TextDisplay::~TextDisplay() {
+    game.detach(this);
+}

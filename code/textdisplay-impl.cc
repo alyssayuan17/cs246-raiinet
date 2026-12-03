@@ -2,7 +2,6 @@ module textdisplay;
 
 import <iostream>;
 import <memory>;
-import <string>;
 import <utility>;
 import viewpoint;
 import game;
@@ -14,29 +13,29 @@ using namespace std;
 
 const int LinksPerLine = 4;
 
+static void printBorder(ostream &out, int width) {
+    for (int col = 0; col < width; ++col) out.put('=');
+    out << endl;
+}
+
 TextDisplay::TextDisplay(Game &game, unique_ptr<Viewpoint> view, ostream &out)
     : game{game}, view{std::move(view)}, out{out} {
     game.attach(this);
 }
 
-TextDisplay::~TextDisplay() {
-    game.detach(this);
-}
-
 void TextDisplay::update() {
     int viewer = view->viewer(game);
     const Board &board = game.getBoard();
-    string border(board.getCols(), '=');   // ========
 
     printPlayer(0, viewer);
-    out << border << endl;
+    printBorder(out, board.getCols());
     for (int row = 0; row < board.getRows(); ++row) {
         for (int col = 0; col < board.getCols(); ++col) {
             out << board.cellAt(Position{row, col}).symbol();
         }
         out << endl;
     }
-    out << border << endl;
+    printBorder(out, board.getCols());
     printPlayer(1, viewer);
 }
 
