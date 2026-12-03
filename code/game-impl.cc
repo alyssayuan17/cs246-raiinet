@@ -13,6 +13,7 @@ import options;
 import board;
 import cell;
 import celleffect;
+import firewalleffect;
 import player;
 import link;
 
@@ -159,6 +160,18 @@ Link *Game::findLinkById(char id) {
         if (link && board.find(*link, pos)) return link;
     }
     return nullptr;
+}
+
+// The spec: any empty square other than the server ports. A square that
+// already has a firewall is also refused, so firewalls don't stack.
+bool Game::canPlaceFirewall(Position pos) const {
+    if (!board.isOnBoard(pos)) return false;
+    const Cell &cell = board.cellAt(pos);
+    return cell.isEmpty() && !cell.hasEffects();
+}
+
+void Game::placeFirewall(Position pos) {
+    board.cellAt(pos).addEffect(make_unique<FirewallEffect>(current));
 }
 
 bool Game::useAbility(int slot, const AbilityArgs &args) {

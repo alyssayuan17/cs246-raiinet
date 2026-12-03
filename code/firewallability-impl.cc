@@ -2,11 +2,13 @@ module firewallability;
 
 char FirewallAbility::code() const { return 'F'; }
 
-bool FirewallAbility::validate(GameContext &, AbilityArgs &args) {
-    return args.hasPos;
+// Needs a square (ability <N> <row> <col>) and no link, e.g. ability 2 1 3.
+bool FirewallAbility::validate(GameContext &game, AbilityArgs &args) {
+    if (!args.hasPos || args.hasLink) return false;
+    return game.canPlaceFirewall(args.pos);
 }
 
-bool FirewallAbility::apply(GameContext &, AbilityArgs &) {
-    // TODO: call into Game to place a firewall on the chosen square.
-    return false;
+bool FirewallAbility::apply(GameContext &game, AbilityArgs &args) {
+    game.placeFirewall(args.pos);
+    return true;
 }

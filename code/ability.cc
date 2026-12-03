@@ -15,6 +15,12 @@ export class GameContext {
     virtual int currentPlayerIndex() const = 0;
     virtual Link *findLinkById(char id) = 0;
     virtual void download(int by, Link &link) = 0;
+
+    // Firewall: true if pos is on the board, has no link on it, and has no
+    // server port or firewall already.
+    virtual bool canPlaceFirewall(Position pos) const = 0;
+    // Puts a firewall owned by the current player on pos.
+    virtual void placeFirewall(Position pos) = 0;
 };
 
 export class Ability {
