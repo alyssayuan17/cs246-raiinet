@@ -11,3 +11,4 @@ sync.sh
 
 # Optional: don\x27t version large course PDFs
 project/*.pdf
+/raiinet
