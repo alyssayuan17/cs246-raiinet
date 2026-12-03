@@ -1,3 +1,1 @@
 module observer;
-
-Observer::~Observer() {}

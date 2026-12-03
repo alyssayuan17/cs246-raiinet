@@ -55,3 +55,11 @@ Options parseOptions(const vector<string> &args, const string &known) {
     }
     return options;
 }
+
+Options parseOptions(int argc, char *argv[]) {
+    vector<string> args;
+    for (int i = 1; i < argc; ++i) {
+        args.push_back(argv[i]);
+    }
+    return parseOptions(args);
+}

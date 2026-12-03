@@ -6,6 +6,7 @@ import <vector>;
 import <memory>;
 import <array>;
 import <utility>;
+
 import ability;
 import abilityfactory;
 import types;
@@ -150,8 +151,6 @@ void Game::endTurn() {
     abilityUsedThisTurn = false;
     notify();
 }
-
-int Game::currentPlayerIndex() const { return current; }
 
 Link *Game::findLinkById(char id) {
     for (auto &player : players) {

@@ -1,10 +1,10 @@
-import <iostream>;
-import <string>;
-import <vector>;
-import <stdexcept>;
 import <memory>;
+import <iostream>;
+import <stdexcept>;
+
 import textdisplay;
 import activeplayerview;
+import viewpoint;
 import options;
 import game;
 import controller;
@@ -12,18 +12,12 @@ import controller;
 using namespace std;
 
 int main(int argc, char *argv[]) {
-    // Command-line arguments as C++ strings, without the program name.
-    vector<string> args;
-    for (int i = 1; i < argc; ++i) {
-        args.push_back(argv[i]);
-    }
-
     try {
-        Options options = parseOptions(args);
+        Options options = parseOptions(argc, argv);
         Game game{options};
 
         // Attaches itself to game. Created after game, so it is destroyed first.
-        TextDisplay text{game, make_unique<ActivePlayerView>(), cout};
+        TextDisplay text{game, unique_ptr<Viewpoint>{new ActivePlayerView{}}, cout};
 
         // PLACEHOLDER - expected to change. Owner: Karen (GraphicsDisplay).
         // TODO: if options.graphics, create a GraphicsDisplay the same way.

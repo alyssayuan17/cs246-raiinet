@@ -9,6 +9,9 @@ export class FixedPlayerView : public Viewpoint {
     int player; // 0 or 1
 
   public:
+    ~FixedPlayerView() override;
     explicit FixedPlayerView(int player);
     int viewer(const Game &game) const override;
 };
+
+FixedPlayerView::~FixedPlayerView() {}

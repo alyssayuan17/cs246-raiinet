@@ -14,6 +14,7 @@ export class GameContext {
 
     virtual int currentPlayerIndex() const = 0;
     virtual Link *findLinkById(char id) = 0;
+    virtual void download(int by, Link &link) = 0;
 };
 
 export class Ability {

@@ -2,6 +2,7 @@ export module game;
 
 import <string>;
 import <array>;
+
 import ability;
 import subject;
 import types;
@@ -43,7 +44,7 @@ export class Game : public Subject, private GameContext {
     // Player `by` downloads link: it leaves the board (if on it), is
     // revealed, and counts toward by's downloads. Also checks for a winner.
     // Abilities such as Download can call this too.
-    void download(int by, Link &link);
+    void download(int by, Link &link) override;
 
     // Not in uml.pdf: needed by Controller, so add to uml-final.pdf.
     std::string abilityName(int slot) const;
@@ -59,3 +60,5 @@ export class Game : public Subject, private GameContext {
     const Player &getPlayer(int index) const;
     int abilitiesLeft(int player) const;
 };
+
+int Game::currentPlayerIndex() const { return current; }

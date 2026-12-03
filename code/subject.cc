@@ -15,3 +15,5 @@ export class Subject {
   protected:
     void notify();
 };
+
+Subject::~Subject() {}

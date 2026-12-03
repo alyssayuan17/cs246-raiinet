@@ -5,7 +5,7 @@ import link;
 char LinkBoostAbility::code() const { return 'L'; }
 
 bool LinkBoostAbility::validate(GameContext &game, AbilityArgs &args) {
-    if (!args.hasLink) return false;
+    if (!args.hasLink || args.hasPos) return false;
 
     Link *link = game.findLinkById(args.link);
     if (!link) return false;

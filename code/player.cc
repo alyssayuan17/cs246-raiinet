@@ -1,12 +1,13 @@
 export module player;
 
+import <array>;
+import <memory>;
+import <vector>;
+
 import ability;
 import types;
 import link;
 
-import <array>;
-import <memory>;
-import <vector>;
 
 // Player: A player: owns links and ability cards, tracks downloads.
 // Placeholder class; interface to be filled in from uml.pdf.

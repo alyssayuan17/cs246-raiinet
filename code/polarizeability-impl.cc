@@ -1,12 +1,16 @@
 module polarizeability;
 
+import link;
+
 char PolarizeAbility::code() const { return 'P'; }
 
-bool PolarizeAbility::validate(GameContext &, AbilityArgs &args) {
-    return args.hasLink;
+bool PolarizeAbility::validate(GameContext &game, AbilityArgs &args) {
+    return args.hasLink && !args.hasPos && game.findLinkById(args.link);
 }
 
-bool PolarizeAbility::apply(GameContext &, AbilityArgs &) {
-    // TODO: call into Game to polarize the targeted link.
-    return false;
+bool PolarizeAbility::apply(GameContext &game, AbilityArgs &args) {
+    Link *link = game.findLinkById(args.link);
+    if (!link) return false;
+    link->polarize();
+    return true;
 }

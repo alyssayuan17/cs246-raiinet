@@ -1,5 +1,7 @@
 module firewalleffect;
 
+import celleffect;
+
 FirewallEffect::FirewallEffect(int owner) : CellEffect{owner} {}
 
 bool FirewallEffect::canEnter(const Link &) const { return true; }

@@ -78,7 +78,7 @@ CPPFLAGS += -isysroot $(shell xcrun --show-sdk-path)
 endif
 MODULEDIR = gcm.cache
 HEADERUNITS = $(MODULEDIR)/.headers
-HAVE_CXXH := $(shell command -v $(CXXH) >/dev/null 2>&1 && echo yes || echo no)
+HAVE_CXXH := $(shell test -n "$(CXXH)" && command -v "$(CXXH)" >/dev/null 2>&1 && echo yes || echo no)
 
 .PHONY: all run clean
 

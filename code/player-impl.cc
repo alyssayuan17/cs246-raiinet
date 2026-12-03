@@ -1,6 +1,8 @@
 module player;
 
-import <stdexcept>;
+import <array>;
+import <memory>;
+import <vector>;
 import <utility>;
 
 Player::Player(int playerIndex, std::vector<std::unique_ptr<Link>> links,

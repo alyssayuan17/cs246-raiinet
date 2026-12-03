@@ -1,7 +1,8 @@
 export module abilityfactory;
 
-import ability;
 import <memory>;
+
+import ability;
 
 // AbilityFactory: Creates Ability objects from their letter code.
 //

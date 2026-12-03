@@ -3,7 +3,7 @@ export module celleffect;
 import link;
 
 // Returned by onEnter when nobody downloads the link.
-export const int NoDownload = -1;
+export inline constexpr int NoDownload = -1;
 
 // CellEffect: Abstract effect on a cell (server port, firewall, ...).
 // Each effect belongs to a player, so a player's effects can be cleared.
@@ -32,3 +32,5 @@ export class CellEffect {
     // Character shown on an empty square with this effect.
     virtual char symbol() const = 0;
 };
+
+CellEffect::~CellEffect() {}

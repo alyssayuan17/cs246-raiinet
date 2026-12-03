@@ -3,8 +3,6 @@ module subject;
 import <vector>;
 import observer;
 
-Subject::~Subject() {}
-
 void Subject::attach(Observer *o){
     observers.push_back(o);
 }

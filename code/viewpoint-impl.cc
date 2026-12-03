@@ -1,3 +1,1 @@
 module viewpoint;
-
-Viewpoint::~Viewpoint() {}

@@ -1,5 +1,7 @@
 module abilityfactory;
 
+import <memory>;
+
 import linkboostability;
 import downloadability;
 import scanability;
@@ -9,7 +11,6 @@ import iceability;
 import teleportability;
 import firewallability;
 
-import <memory>;
 
 std::unique_ptr<Ability> AbilityFactory::create(char code) const {
     switch (code) {
