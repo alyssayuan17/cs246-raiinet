@@ -55,7 +55,7 @@ OBJ = $(SRC:.cc=.o)
 
 # Dependencies / Modules (system headers to precompile as GCMS)
 MODULES = memory variant stdexcept vector string fstream sstream map iostream functional \
-	array utility cstdlib ctime cctype
+	utility cstdlib ctime cctype
 
 ARGS =
 
