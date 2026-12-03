@@ -1,7 +1,7 @@
 export module player;
 
 import ability;
-import abilityargs;
+import types;
 import link;
 
 import <array>;
@@ -14,6 +14,7 @@ export class Player {
     int playerIndex; // 0 = P1, 1 = P2
     int downloadedData = 0;
     int downloadedVirus = 0;
+    std::array<char, 5> abilityCodes{};
 
     std::vector<std::unique_ptr<Link>> links;
     std::array<std::unique_ptr<Ability>, 5> abilities;
@@ -30,6 +31,7 @@ export class Player {
     Link *findOwnedLink(char id);
     const Link *findOwnedLink(char id) const;
 
+    char abilityCode(int slot) const;
     bool hasAbility(int slot) const;
     bool useAbility(int slot, GameContext &game, AbilityArgs &args);
 

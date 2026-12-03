@@ -1,14 +1,11 @@
 export module board;
 
 import <vector>;
+// Position is defined once in types.cc, since AbilityArgs needs it too.
+// export import: anything that imports board still gets Position.
+export import types;
 import link;
 import cell;
-
-// A square on the board; (0, 0) is the top-left corner.
-export struct Position {
-    int row;
-    int col;
-};
 
 // Board: The grid of cells; knows which squares exist and which are exits.
 //

@@ -3,7 +3,7 @@ module teleportability;
 char TeleportAbility::code() const { return 'T'; }
 
 bool TeleportAbility::validate(GameContext &, AbilityArgs &args) {
-    return args.hasLinkId && args.hasPos;
+    return args.hasLink && args.hasPos;
 }
 
 bool TeleportAbility::apply(GameContext &, AbilityArgs &) {

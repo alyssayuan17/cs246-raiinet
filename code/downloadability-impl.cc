@@ -3,7 +3,7 @@ module downloadability;
 char DownloadAbility::code() const { return 'D'; }
 
 bool DownloadAbility::validate(GameContext &, AbilityArgs &args) {
-    return args.hasLinkId;
+    return args.hasLink;
 }
 
 bool DownloadAbility::apply(GameContext &, AbilityArgs &) {

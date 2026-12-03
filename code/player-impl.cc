@@ -5,7 +5,11 @@ import <utility>;
 
 Player::Player(int playerIndex, std::vector<std::unique_ptr<Link>> links,
                std::array<std::unique_ptr<Ability>, 5> abilities)
-    : playerIndex{playerIndex}, links{std::move(links)}, abilities{std::move(abilities)} {}
+    : playerIndex{playerIndex}, links{std::move(links)}, abilities{std::move(abilities)} {
+    for (int slot = 0; slot < static_cast<int>(this->abilities.size()); ++slot) {
+        if (this->abilities[slot]) abilityCodes[slot] = this->abilities[slot]->code();
+    }
+}
 
 int Player::getPlayerIndex() const { return playerIndex; }
 int Player::getDownloadedData() const { return downloadedData; }
@@ -25,6 +29,11 @@ const Link *Player::findOwnedLink(char id) const {
     }
 
     return nullptr;
+}
+
+char Player::abilityCode(int slot) const {
+    if (slot < 0 || slot >= static_cast<int>(abilityCodes.size())) return '\0';
+    return abilityCodes[slot];
 }
 
 bool Player::hasAbility(int slot) const {

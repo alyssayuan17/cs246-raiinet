@@ -3,7 +3,7 @@ module polarizeability;
 char PolarizeAbility::code() const { return 'P'; }
 
 bool PolarizeAbility::validate(GameContext &, AbilityArgs &args) {
-    return args.hasLinkId;
+    return args.hasLink;
 }
 
 bool PolarizeAbility::apply(GameContext &, AbilityArgs &) {

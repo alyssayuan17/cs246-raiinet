@@ -1,123 +1,35 @@
 import <iostream>;
-import <sstream>;
 import <string>;
-
-import ability;
-import abilityfactory;
-import link;
-import player;
-import types;
-
-import <array>;
-import <memory>;
 import <vector>;
+import <stdexcept>;
+import options;
+import game;
+import controller;
 
-namespace {
+using namespace std;
 
-std::array<std::unique_ptr<Ability>, 5> makeAbilities(const std::string &codes,
-                                                     const AbilityFactory &factory) {
-    std::array<std::unique_ptr<Ability>, 5> out;
-    for (int i = 0; i < 5; ++i) {
-        out[i] = factory.create(codes.at(i));
+int main(int argc, char *argv[]) {
+    // Command-line arguments as C++ strings, without the program name.
+    vector<string> args;
+    for (int i = 1; i < argc; ++i) {
+        args.push_back(argv[i]);
     }
-    return out;
-}
 
-class DummyGame : public GameContext {
-    int current = 0;
-    Player *p1 = nullptr;
-    Player *p2 = nullptr;
+    try {
+        Options options = parseOptions(args);
+        Game game{options};
 
-    public:
-        DummyGame(Player &p1, Player &p2) : p1{&p1}, p2{&p2} {}
+        // PLACEHOLDER - expected to change. Owner: Karen (displays).
+        // TODO: create TextDisplay (and GraphicsDisplay if options.graphics)
+        // and attach them to game.
 
-        int currentPlayerIndex() const override { return current; }
-
-        void setCurrentPlayerIndex(int idx) { current = idx; }
-
-        Link *findLinkById(char id) override {
-            if (auto *l = p1->findOwnedLink(id)) return l;
-            return p2->findOwnedLink(id);
-        }
-};
-
-} // namespace
-
-int main() {
-    AbilityFactory abilityFactory;
-
-    Player p1{0, createLinks(0, randomLinkSpecs()), makeAbilities("LDSPI", abilityFactory)};
-    Player p2{1, createLinks(1, randomLinkSpecs()), makeAbilities("LDSPI", abilityFactory)};
-    DummyGame game{p1, p2};
-
-    Player *current = &p1;
-
-    std::string line;
-
-    while (std::getline(std::cin, line)) {
-        std::istringstream iss{line};
-        std::string command;
-        iss >> command;
-
-        if (command == "") continue;
-
-        if (command == "quit") {
-            break;
-        }
-
-        if (command == "board") {
-            std::cout <<
-                "Player 1:\n"
-                "Downloaded: 0D, 0V\n"
-                "Abilities: 5\n"
-                "a: V1 b: D4 c: V3 d: V2\n"
-                "e: D3 f: V4 g: D2 h: D1\n"
-                "========\n"
-                "abcSSfgh\n"
-                "...de...\n"
-                "........\n"
-                "........\n"
-                "........\n"
-                "........\n"
-                "...DE...\n"
-                "ABCSSFGH\n"
-                "========\n"
-                "Player 2:\n"
-                "Downloaded: 0D, 0V\n"
-                "Abilities: 5\n"
-                "A: ? B: ? C: ? D: ?\n"
-                "E: ? F: ? G: ? H: ?\n";
-        } else if (command == "ability") {
-            int slot = 0;
-            char linkId = '\0';
-            iss >> slot >> linkId;
-
-            if (slot < 1 || slot > 5 || linkId == '\0') {
-                std::cout << "Usage: ability <1-5> <linkId>\n";
-                continue;
-            }
-
-            AbilityArgs args;
-            args.hasLinkId = true;
-            args.linkId = linkId;
-
-            bool ok = current->useAbility(slot - 1, game, args);
-            if (ok) {
-                std::cout << "Ability used\n";
-            } else {
-                std::cout << "Invalid ability use\n";
-            }
-        } else if (command == "turn") {
-            if (current == &p1) {
-                current = &p2;
-                game.setCurrentPlayerIndex(1);
-            } else {
-                current = &p1;
-                game.setCurrentPlayerIndex(0);
-            }
-            std::cout << "Turn switched\n";
-        } else {
-            std::cout << "Unknown command\n";
-        }
+        Controller controller{game, cout, cout};
+        controller.run(cin);
+    } catch (invalid_argument &e) {
+        // Bad command-line arguments or setup, e.g. -ability1 LLLFD.
+        cerr << "Error: " << e.what() << endl;
+        cerr << "Usage: ./raiinet [-ability1 <order>] [-ability2 <order>] "
+             << "[-link1 <file>] [-link2 <file>] [-graphics]" << endl;
+        return 1;
     }
 }

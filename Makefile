@@ -10,7 +10,6 @@ TARGET = main
 # Source files (keep this list explicit while you\x27re early in the project)
 SRC = \
   code/types.cc \
-  code/abilityargs.cc \
   code/ability.cc \
   code/ability-impl.cc \
   code/link.cc \
@@ -35,13 +34,28 @@ SRC = \
   code/firewallability-impl.cc \
   code/abilityfactory.cc \
   code/abilityfactory-impl.cc \
+  code/celleffect.cc code/celleffect-impl.cc \
+  code/cell.cc code/cell-impl.cc \
+  code/serverporteffect.cc code/serverporteffect-impl.cc \
+  code/firewalleffect.cc code/firewalleffect-impl.cc \
+  code/board.cc code/board-impl.cc \
+  code/observer.cc code/observer-impl.cc \
+  code/subject.cc code/subject-impl.cc \
+  code/viewpoint.cc code/viewpoint-impl.cc \
+  code/activeplayerview.cc code/activeplayerview-impl.cc \
+  code/fixedplayerview.cc code/fixedplayerview-impl.cc \
+  code/textdisplay.cc code/textdisplay-impl.cc \
+  code/graphicsdisplay.cc code/graphicsdisplay-impl.cc \
+  code/options.cc code/options-impl.cc \
+  code/game.cc code/game-impl.cc \
+  code/controller.cc code/controller-impl.cc \
   code/main.cc
 
 OBJ = $(SRC:.cc=.o)
 
 # Dependencies / Modules (system headers to precompile as GCMS)
 MODULES = memory variant stdexcept vector string fstream sstream map iostream functional \
-	array utility cstdlib ctime
+	array utility cstdlib ctime cctype
 
 ARGS =
 
@@ -49,28 +63,29 @@ ARGS =
 
 UNAME_S := $(shell uname -s)
 
-# Defaults:
-# - macOS: use Apple clang (works with macOS headers out of the box)
-# - Linux/Waterloo: prefer the CS246 wrappers (g++20, g++20h) if available.
+# Use GCC's header-unit cache. Override CXX/CXXH for other GCC installations.
+ifneq ($(filter default undefined,$(origin CXX)),)
 ifeq ($(UNAME_S),Darwin)
-CXX ?= c++
-CXXFLAGS ?= -Wall -std=c++20
-MODULEDIR :=
+CXX := g++-15
 else
-CXX ?= g++20
+CXX := $(shell command -v g++20 >/dev/null 2>&1 && echo g++20 || echo g++)
+endif
+endif
 CXXH ?= g++20h
 CXXFLAGS ?= -fno-elide-constructors -Wall -std=c++20 -fmodules-ts
-MODULEDIR ?= gcm.cache
-HAVE_CXXH := $(shell command -v $(CXXH) >/dev/null 2>&1 && echo yes || echo no)
+ifeq ($(UNAME_S),Darwin)
+CPPFLAGS += -isysroot $(shell xcrun --show-sdk-path)
 endif
+MODULEDIR = gcm.cache
+HEADERUNITS = $(MODULEDIR)/.headers
+HAVE_CXXH := $(shell command -v $(CXXH) >/dev/null 2>&1 && echo yes || echo no)
 
 .PHONY: all run clean
 
 all: $(TARGET)
 
 # --- Module dependency edges (GCC requires imports built first) ---
-code/abilityargs.o: code/types.o
-code/ability.o: code/abilityargs.o code/link.o
+code/ability.o: code/types.o code/link.o
 code/ability-impl.o: code/ability.o
 
 code/link-impl.o: code/link.o
@@ -114,22 +129,47 @@ code/abilityfactory-impl.o: \
   code/teleportability.o \
   code/firewallability.o
 
-code/main.o: code/ability.o code/abilityfactory.o code/link.o code/player.o
+code/celleffect.o: code/link.o
+code/celleffect-impl.o: code/celleffect.o
+code/cell.o: code/celleffect.o code/link.o
+code/cell-impl.o: code/cell.o
+code/serverporteffect.o: code/celleffect.o code/link.o
+code/serverporteffect-impl.o: code/serverporteffect.o
+code/firewalleffect.o: code/celleffect.o code/link.o
+code/firewalleffect-impl.o: code/firewalleffect.o
+code/board.o: code/types.o code/cell.o code/link.o
+code/board-impl.o: code/board.o code/serverporteffect.o
 
-$(TARGET): $(MODULEDIR) $(OBJ)
-	@$(CXX) $(CXXFLAGS) -g $(OBJ) -o $@
+code/observer-impl.o: code/observer.o
+code/subject-impl.o: code/subject.o
+code/viewpoint-impl.o: code/viewpoint.o
+code/activeplayerview.o code/fixedplayerview.o: code/viewpoint.o
+code/activeplayerview-impl.o: code/activeplayerview.o
+code/fixedplayerview-impl.o: code/fixedplayerview.o
+code/textdisplay.o code/graphicsdisplay.o: code/observer.o
+code/textdisplay-impl.o: code/textdisplay.o
+code/graphicsdisplay-impl.o: code/graphicsdisplay.o
 
-%.o: %.cc
-	@$(CXX) $(CXXFLAGS) -g -c $< -o $@
+code/options-impl.o: code/options.o
+code/game.o: code/subject.o code/types.o code/options.o code/player.o
+code/game-impl.o: code/game.o code/abilityfactory.o
+code/controller.o: code/game.o
+code/controller-impl.o: code/controller.o
+code/main.o: code/options.o code/game.o code/controller.o
 
-ifneq ($(MODULEDIR),)
-$(MODULEDIR):
+$(TARGET): $(OBJ)
+	@$(CXX) $(CPPFLAGS) $(CXXFLAGS) -g $(OBJ) -o $@
+
+%.o: %.cc $(HEADERUNITS)
+	@$(CXX) $(CPPFLAGS) $(CXXFLAGS) -g -c $< -o $@
+
+$(HEADERUNITS): Makefile
 	@if [ "$(HAVE_CXXH)" = "yes" ]; then \
 		$(CXXH) $(MODULES); \
 	else \
-		$(CXX) $(CXXFLAGS) -c -x c++-system-header $(MODULES); \
+		$(CXX) $(CPPFLAGS) $(CXXFLAGS) -c -x c++-system-header $(MODULES); \
 	fi
-endif
+	@touch $@
 
 run: $(TARGET)
 	@./$(TARGET) $(ARGS)

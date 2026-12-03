@@ -3,7 +3,7 @@ module iceability;
 char IceAbility::code() const { return 'I'; }
 
 bool IceAbility::validate(GameContext &, AbilityArgs &args) {
-    return args.hasLinkId;
+    return args.hasLink;
 }
 
 bool IceAbility::apply(GameContext &, AbilityArgs &) {
