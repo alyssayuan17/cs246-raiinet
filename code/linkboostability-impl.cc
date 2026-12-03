@@ -1,12 +1,22 @@
 module linkboostability;
 
+import link;
+
 char LinkBoostAbility::code() const { return 'L'; }
 
-bool LinkBoostAbility::validate(GameContext &, AbilityArgs &args) {
-    return args.hasLinkId;
+bool LinkBoostAbility::validate(GameContext &game, AbilityArgs &args) {
+    if (!args.hasLinkId) return false;
+
+    Link *link = game.findLinkById(args.linkId);
+    if (!link) return false;
+
+    return link->getOwner() == game.currentPlayerIndex();
 }
 
-bool LinkBoostAbility::apply(GameContext &, AbilityArgs &) {
-    // TODO: call into Game to boost the owned link.
-    return false;
+bool LinkBoostAbility::apply(GameContext &game, AbilityArgs &args) {
+    Link *link = game.findLinkById(args.linkId);
+    if (!link) return false;
+
+    link->boost();
+    return true;
 }

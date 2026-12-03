@@ -70,7 +70,7 @@ all: $(TARGET)
 
 # --- Module dependency edges (GCC requires imports built first) ---
 code/abilityargs.o: code/types.o
-code/ability.o: code/abilityargs.o
+code/ability.o: code/abilityargs.o code/link.o
 code/ability-impl.o: code/ability.o
 
 code/link-impl.o: code/link.o
@@ -114,7 +114,7 @@ code/abilityfactory-impl.o: \
   code/teleportability.o \
   code/firewallability.o
 
-code/main.o: code/ability.o code/abilityfactory.o
+code/main.o: code/ability.o code/abilityfactory.o code/link.o code/player.o
 
 $(TARGET): $(MODULEDIR) $(OBJ)
 	@$(CXX) $(CXXFLAGS) -g $(OBJ) -o $@
