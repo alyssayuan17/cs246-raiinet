@@ -39,7 +39,18 @@ string asString(char c) {
 
 // Colour of each player: links' rings, firewalls and panel headers.
 int playerColour(int player) {
-    return player == 0 ? Xwindow::P1Colour : Xwindow::P2Colour;
+    if (player == 0) return Xwindow::P1Colour;
+    return Xwindow::P2Colour;
+}
+
+int squareColour(int row, int col) {
+    if ((row + col) % 2 == 0) return Xwindow::SquareLight;
+    return Xwindow::SquareDark;
+}
+
+int linkTextColour(int fill) {
+    if (fill == Xwindow::HiddenColour) return Xwindow::TextMain;
+    return Xwindow::Background;
 }
 
 GraphicsDisplay::GraphicsDisplay(Game &game, unique_ptr<Viewpoint> view)
@@ -47,7 +58,7 @@ GraphicsDisplay::GraphicsDisplay(Game &game, unique_ptr<Viewpoint> view)
       window{game.getBoard().getCols() * CellSize + 2 * Pad,
              game.getBoard().getRows() * CellSize + 2 * InfoHeight},
       drawn(game.getBoard().getRows() * game.getBoard().getCols(),
-            Look{Kind::Empty, ' ', -1, -1, ""}),
+            Look{Empty, ' ', -1, -1, ""}),
       shown(game.playerCount()) {
     int boardWidth = game.getBoard().getCols() * CellSize;
     int boardHeight = game.getBoard().getRows() * CellSize;
@@ -79,20 +90,20 @@ GraphicsDisplay::Look GraphicsDisplay::lookOf(int row, int col, int viewer) cons
         int fill = Xwindow::HiddenColour;
         if (label[0] == 'D') fill = Xwindow::DataColour;
         if (label[0] == 'V') fill = Xwindow::VirusColour;
-        return Look{Kind::Piece, symbol, fill, playerColour(link->getOwner()), label};
+        return Look{Piece, symbol, fill, playerColour(link->getOwner()), label};
     }
     if (symbol == 'S') {
-        return Look{Kind::ServerPort, symbol, Xwindow::PortColour, -1, ""};
+        return Look{ServerPort, symbol, Xwindow::PortColour, -1, ""};
     }
     if (symbol == 'm') {
-        return Look{Kind::Firewall, symbol, Xwindow::P1Firewall, Xwindow::P1Colour, ""};
+        return Look{Firewall, symbol, Xwindow::P1Firewall, Xwindow::P1Colour, ""};
     }
     if (symbol == 'w') {
-        return Look{Kind::Firewall, symbol, Xwindow::P2Firewall, Xwindow::P2Colour, ""};
+        return Look{Firewall, symbol, Xwindow::P2Firewall, Xwindow::P2Colour, ""};
     }
     // Empty square: a checkerboard of two dark shades.
-    int shade = (row + col) % 2 == 0 ? Xwindow::SquareLight : Xwindow::SquareDark;
-    return Look{Kind::Empty, symbol, shade, -1, ""};
+    int shade = squareColour(row, col);
+    return Look{Empty, symbol, shade, -1, ""};
 }
 
 void GraphicsDisplay::drawCell(int row, int col, const Look &look) {
@@ -101,22 +112,22 @@ void GraphicsDisplay::drawCell(int row, int col, const Look &look) {
     int middle = x + CellSize / 2;
 
     // Every square starts as its checkerboard shade.
-    int shade = (row + col) % 2 == 0 ? Xwindow::SquareLight : Xwindow::SquareDark;
+    int shade = squareColour(row, col);
     window.fillRectangle(x, y, CellSize, CellSize, shade);
 
-    if (look.kind == Kind::Piece) {
+    if (look.kind == Piece) {
         // A round piece: a ring in the owner's colour around its type colour.
         window.fillCircle(x + 5, y + 5, CellSize - 10, look.ring);
         window.fillCircle(x + 9, y + 9, CellSize - 18, look.fill);
-        int text = look.fill == Xwindow::HiddenColour ? Xwindow::TextMain : Xwindow::Background;
+        int text = linkTextColour(look.fill);
         drawCentred(middle, y + CellSize / 2 - 1, asString(look.symbol), text);
         drawCentred(middle, y + CellSize / 2 + 14, look.label, text);
-    } else if (look.kind == Kind::ServerPort) {
+    } else if (look.kind == ServerPort) {
         // A gold square with a darker middle.
         window.fillRectangle(x + 8, y + 8, CellSize - 16, CellSize - 16, look.fill);
         window.fillRectangle(x + 11, y + 11, CellSize - 22, CellSize - 22, Xwindow::PortDark);
         drawCentred(middle, y + CellSize / 2 + 5, "S", look.fill);
-    } else if (look.kind == Kind::Firewall) {
+    } else if (look.kind == Firewall) {
         // A tinted square with a border in the owner's colour.
         window.fillRectangle(x + 6, y + 6, CellSize - 12, CellSize - 12, look.ring);
         window.fillRectangle(x + 8, y + 8, CellSize - 16, CellSize - 16, look.fill);
@@ -139,7 +150,8 @@ int GraphicsDisplay::drawStat(int x, int baseline, const string &name, const str
 vector<string> GraphicsDisplay::infoLines(int player, int viewer) const {
     const Player &owner = game.getPlayer(player);
     vector<string> lines;
-    lines.emplace_back(game.currentPlayer() == player ? "turn" : "waiting");
+    if (game.currentPlayer() == player) lines.emplace_back("turn");
+    else lines.emplace_back("waiting");
     lines.emplace_back(asString(owner.getDownloadedData()));
     lines.emplace_back(asString(owner.getDownloadedVirus()));
     lines.emplace_back(asString(game.abilitiesLeft(player)));
@@ -190,7 +202,7 @@ void GraphicsDisplay::drawInfo(int player, int top, int viewer) {
         int fill = Xwindow::HiddenColour;
         if (chip[2] == 'D') fill = Xwindow::DataColour;
         if (chip[2] == 'V') fill = Xwindow::VirusColour;
-        int text = fill == Xwindow::HiddenColour ? Xwindow::TextMain : Xwindow::Background;
+        int text = linkTextColour(fill);
 
         int chipX = left + i * (chipWidth + gap);
         window.fillRectangle(chipX, top + 64, chipWidth, 26, fill);

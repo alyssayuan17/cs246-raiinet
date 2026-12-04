@@ -32,7 +32,9 @@ Player makePlayer(int index, const Options &options) {
     }
 
     const auto &path = options.linkFiles.at(index);
-    auto specs = path.size() == 0 ? randomLinkSpecs() : readLinkFile(path);
+    vector<LinkSpec> specs;
+    if (path.size() == 0) specs = randomLinkSpecs();
+    else specs = readLinkFile(path);
     return Player{index, createLinks(index, specs), std::move(abilities)};
 }
 
@@ -56,15 +58,16 @@ Game::~Game() {}
 
 // One step in dir, as {row change, col change}. North is up for both
 // players (row 0 is the top).
-Position stepFor(Direction dir) {
+Position stepFor(int dir) {
     if (dir == Direction::Up) return Position{-1, 0};
     if (dir == Direction::Down) return Position{1, 0};
     if (dir == Direction::Left) return Position{0, -1};
     return Position{0, 1};
 }
 
-bool Game::getLegalMove(const Link &link, Direction dir,
+bool Game::getLegalMove(const Link &link, int dir,
                         Position &from, Position &to) const {
+    if (dir < Direction::Up || dir > Direction::Right) return false;
     if (link.isFrozen() || !board.find(link, from)) return false;
 
     Position step = stepFor(dir);
@@ -83,7 +86,7 @@ bool Game::getLegalMove(const Link &link, Direction dir,
 
 bool Game::hasMoveWithout(const Link &excluded) const {
     int owner = excluded.getOwner();
-    const Direction directions[] = {
+    const int directions[] = {
         Direction::Up, Direction::Down, Direction::Left, Direction::Right
     };
 
@@ -91,7 +94,7 @@ bool Game::hasMoveWithout(const Link &excluded) const {
         const Link *link = players[owner].findOwnedLink(linkIdFor(owner, i));
         if (!link || link == &excluded) continue;
 
-        for (Direction dir : directions) {
+        for (int dir : directions) {
             Position from;
             Position to;
             if (getLegalMove(*link, dir, from, to)) return true;
@@ -114,7 +117,7 @@ bool Game::applyLandingEffects(Link &link, const Cell &destination) {
 
 // Controller relies on: returns false if the move is illegal and the turn
 // does not end.
-bool Game::move(char id, Direction dir) {
+bool Game::move(char id, int dir) {
     if (isOver()) return false;
 
     Link *link = players[current].findOwnedLink(id);
@@ -238,17 +241,16 @@ bool Game::useAbility(int slot, const AbilityArgs &args) {
 
 string Game::abilityName(int slot) const {
     if (slot < 1 || slot > AbilitiesPerPlayer) return "";
-    switch (players[current].abilityCode(slot - 1)) {
-        case 'L': return "Link Boost";
-        case 'F': return "Firewall";
-        case 'D': return "Download";
-        case 'S': return "Scan";
-        case 'P': return "Polarize";
-        case 'H': return "Hide";
-        case 'I': return "Ice";
-        case 'T': return "Teleport";
-        default: return "";
-    }
+    char code = players[current].abilityCode(slot - 1);
+    if (code == 'L') return "Link Boost";
+    if (code == 'F') return "Firewall";
+    if (code == 'D') return "Download";
+    if (code == 'S') return "Scan";
+    if (code == 'P') return "Polarize";
+    if (code == 'H') return "Hide";
+    if (code == 'I') return "Ice";
+    if (code == 'T') return "Teleport";
+    return "";
 }
 
 bool Game::abilityUsed(int slot) const {

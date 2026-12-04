@@ -25,7 +25,10 @@ bool Link::isRevealed() const { return revealed; }
 bool Link::isBoosted() const { return boosted; }
 bool Link::isFrozen() const { return frozenTurns > 0; }
 
-int Link::moveDistance() const { return boosted ? 2 : 1; }
+int Link::moveDistance() const {
+    if (boosted) return 2;
+    return 1;
+}
 
 string Link::label() const {
     ostringstream oss;
@@ -41,7 +44,10 @@ string Link::displayFor(int viewer) const {
 void Link::reveal() { revealed = true; }
 void Link::hide() { revealed = false; }
 
-void Link::polarize() { type = isData() ? 'V' : 'D'; }
+void Link::polarize() {
+    if (isData()) type = 'V';
+    else type = 'D';
+}
 
 void Link::boost() { boosted = true; }
 
@@ -52,7 +58,9 @@ void Link::tickTurn() {
 }
 
 char linkIdFor(int owner, int index) {
-    return static_cast<char>((owner == 0 ? 'a' : 'A') + index);
+    char first = 'a';
+    if (owner != 0) first = 'A';
+    return static_cast<char>(first + index);
 }
 
 vector<LinkSpec> readLinkSpecs(istream &in) {
@@ -69,7 +77,8 @@ vector<LinkSpec> readLinkSpecs(istream &in) {
         }
         char type = token[0];
         int strength = token[1] - '0';
-        int t = type == 'D' ? 0 : 1;
+        int t = 0;
+        if (type != 'D') t = 1;
         if (seen[t][strength]) {
             throw invalid_argument{"duplicate link \"" + token + "\""};
         }

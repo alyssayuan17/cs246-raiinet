@@ -13,4 +13,7 @@ int FirewallEffect::onEnter(Link &link) {
     return NoDownload;
 }
 
-char FirewallEffect::symbol() const { return getOwner() == 0 ? 'm' : 'w'; }
+char FirewallEffect::symbol() const {
+    if (getOwner() == 0) return 'm';
+    return 'w';
+}

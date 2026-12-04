@@ -14,12 +14,15 @@ import xwindow;
 // squares and player areas that changed.
 export class GraphicsDisplay : public Observer {
     // What is drawn on one square.
-    enum class Kind { Empty, Piece, ServerPort, Firewall };   // Piece = a link
+    inline static const int Empty = 0;
+    inline static const int Piece = 1;
+    inline static const int ServerPort = 2;
+    inline static const int Firewall = 3;
 
     // What one square looks like. Two equal Looks draw the same picture,
     // so update() can skip squares whose Look hasn't changed.
     struct Look {
-        Kind kind;
+        int kind;
         char symbol;         // what TextDisplay would print here
         int fill;            // main colour
         int ring;            // owner's colour (links and firewalls)
