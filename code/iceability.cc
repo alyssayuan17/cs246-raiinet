@@ -1,6 +1,7 @@
 export module iceability;
 
 import ability;
+import types;
 
 // IceAbility: I - Ice: freezes an opponent link for its owner's next two turns.
 export class IceAbility : public Ability {

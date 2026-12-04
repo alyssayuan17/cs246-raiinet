@@ -3,8 +3,8 @@ export module board;
 import <vector>;
 
 // Position is defined once in types.cc, since AbilityArgs needs it too.
-// export import: anything that imports board still gets Position.
-export import types;
+// Files that use Position import types themselves.
+import types;
 import link;
 import cell;
 
@@ -27,6 +27,9 @@ export class Board {
     int getCols() const;
 
     bool isOnBoard(Position pos) const;
+
+    // True if pos is one of either player's server ports.
+    bool isServerPort(Position pos) const;
 
     // True if pos is past the edge that the given player may move links
     // off of (the edge the opponent's links started on).

@@ -1,6 +1,7 @@
 export module scanability;
 
 import ability;
+import types;
 
 // ScanAbility: S - Scan: reveals an opponent link's type and strength.
 export class ScanAbility : public Ability {

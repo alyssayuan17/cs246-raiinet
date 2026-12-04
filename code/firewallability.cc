@@ -1,6 +1,7 @@
 export module firewallability;
 
 import ability;
+import types;
 
 // FirewallAbility: F - Firewall: places a firewall on an empty non-port square.
 export class FirewallAbility : public Ability {

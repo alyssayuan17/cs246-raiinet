@@ -1,6 +1,7 @@
 export module polarizeability;
 
 import ability;
+import types;
 
 // PolarizeAbility: P - Polarize: swaps a link between data and virus.
 export class PolarizeAbility : public Ability {

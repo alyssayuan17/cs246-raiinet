@@ -1,6 +1,6 @@
 export module ability;
 
-export import types;
+import types;
 
 import link;
 

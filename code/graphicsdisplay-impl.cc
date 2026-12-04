@@ -7,6 +7,7 @@ import <vector>;
 import <utility>;
 import viewpoint;
 import game;
+import types;
 import board;
 import cell;
 import player;

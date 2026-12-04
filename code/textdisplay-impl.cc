@@ -5,6 +5,7 @@ import <memory>;
 import <utility>;
 import viewpoint;
 import game;
+import types;
 import board;
 import player;
 import link;
@@ -13,7 +14,7 @@ using namespace std;
 
 const int LinksPerLine = 4;
 
-static void printBorder(ostream &out, int width) {
+void printBorder(ostream &out, int width) {
     for (int col = 0; col < width; ++col) out.put('=');
     out << endl;
 }

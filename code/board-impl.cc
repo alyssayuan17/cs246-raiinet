@@ -32,6 +32,13 @@ bool Board::isOnBoard(Position pos) const {
     return pos.row >= 0 && pos.row < rows && pos.col >= 0 && pos.col < cols;
 }
 
+// The middle two squares of the top and bottom rows, as set up in Board().
+bool Board::isServerPort(Position pos) const {
+    bool homeRow = pos.row == 0 || pos.row == rows - 1;
+    bool middle = pos.col == cols / 2 - 1 || pos.col == cols / 2;
+    return homeRow && middle;
+}
+
 bool Board::isExitFor(Position pos, int player) const {
     if (pos.col < 0 || pos.col >= cols) return false;
     // >= and < rather than ==, so a boosted link that moves two squares

@@ -214,10 +214,7 @@ bool Game::teleportLink(char id, Position destination) {
     if (destination.row == opponentBackRow) return false;
 
     const Cell &cell = board.cellAt(destination);
-    if (!cell.isEmpty()) return false;
-    for (const auto &effect : cell.getEffects()) {
-        if (effect->symbol() == 'S') return false;
-    }
+    if (!cell.isEmpty() || board.isServerPort(destination)) return false;
 
     board.removeLink(source);
     if (!applyLandingEffects(*link, cell)) {

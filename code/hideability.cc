@@ -1,6 +1,7 @@
 export module hideability;
 
 import ability;
+import types;
 
 // HideAbility: H - Hide: re-hides one of your revealed links.
 export class HideAbility : public Ability {

@@ -1,6 +1,7 @@
 export module downloadability;
 
 import ability;
+import types;
 
 // DownloadAbility: D - Download: immediately downloads an opponent's link.
 export class DownloadAbility : public Ability {

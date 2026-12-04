@@ -1,6 +1,7 @@
 export module linkboostability;
 
 import ability;
+import types;
 
 // LinkBoostAbility: L - Link Boost: an owned link moves two squares per move.
 export class LinkBoostAbility : public Ability {

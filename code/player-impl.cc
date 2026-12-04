@@ -50,7 +50,7 @@ bool Player::useAbility(int slot, GameContext &game, AbilityArgs &args) {
     if (!abilities[slot]) return false;
 
     bool ok = abilities[slot]->use(game, args);
-    if (ok) abilities[slot].reset(); // consume slot if successful
+    if (ok) abilities[slot] = nullptr; // consume slot if successful
     return ok;
 }
 

@@ -1,6 +1,7 @@
 export module teleportability;
 
 import ability;
+import types;
 
 // TeleportAbility: T - Teleport: moves an owned link to an empty non-port square.
 export class TeleportAbility : public Ability {
