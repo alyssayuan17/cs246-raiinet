@@ -16,21 +16,21 @@ using namespace std;
 unique_ptr<Ability> AbilityFactory::create(char code) const {
     switch (code) {
         case 'L':
-            return unique_ptr<Ability>{new LinkBoostAbility{}};
+            return make_unique<LinkBoostAbility>();
         case 'D':
-            return unique_ptr<Ability>{new DownloadAbility{}};
+            return make_unique<DownloadAbility>();
         case 'S':
-            return unique_ptr<Ability>{new ScanAbility{}};
+            return make_unique<ScanAbility>();
         case 'P':
-            return unique_ptr<Ability>{new PolarizeAbility{}};
+            return make_unique<PolarizeAbility>();
         case 'H':
-            return unique_ptr<Ability>{new HideAbility{}};
+            return make_unique<HideAbility>();
         case 'I':
-            return unique_ptr<Ability>{new IceAbility{}};
+            return make_unique<IceAbility>();
         case 'T':
-            return unique_ptr<Ability>{new TeleportAbility{}};
+            return make_unique<TeleportAbility>();
         case 'F':
-            return unique_ptr<Ability>{new FirewallAbility{}};
+            return make_unique<FirewallAbility>();
         default:
             return nullptr;
     }

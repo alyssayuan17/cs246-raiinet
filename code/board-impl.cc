@@ -18,10 +18,10 @@ Board::Board() : rows{DefaultSize}, cols{DefaultSize} {
     // Server ports: the middle two squares of each player's home row.
     int left = cols / 2 - 1;
     int right = cols / 2;
-    cells[0][left].addEffect(unique_ptr<CellEffect>{new ServerPortEffect{0}});
-    cells[0][right].addEffect(unique_ptr<CellEffect>{new ServerPortEffect{0}});
-    cells[rows - 1][left].addEffect(unique_ptr<CellEffect>{new ServerPortEffect{1}});
-    cells[rows - 1][right].addEffect(unique_ptr<CellEffect>{new ServerPortEffect{1}});
+    cells[0][left].addEffect(make_unique<ServerPortEffect>(0));
+    cells[0][right].addEffect(make_unique<ServerPortEffect>(0));
+    cells[rows - 1][left].addEffect(make_unique<ServerPortEffect>(1));
+    cells[rows - 1][right].addEffect(make_unique<ServerPortEffect>(1));
 }
 
 int Board::getRows() const { return rows; }
