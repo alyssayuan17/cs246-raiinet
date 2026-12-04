@@ -39,6 +39,7 @@ SRC = code/types.cc \
       code/activeplayerview.cc \
       code/fixedplayerview.cc \
       code/textdisplay.cc \
+      code/window.cc \
       code/graphicsdisplay.cc \
       code/controller.cc \
       code/options-impl.cc \
@@ -48,6 +49,7 @@ SRC = code/types.cc \
       code/activeplayerview-impl.cc \
       code/fixedplayerview-impl.cc \
       code/textdisplay-impl.cc \
+      code/window-impl.cc \
       code/graphicsdisplay-impl.cc \
       code/link-impl.cc \
       code/celleffect-impl.cc \
@@ -85,7 +87,7 @@ MODULEDIR = gcm.cache
 all: $(TARGET)
 
 $(TARGET): $(SRC) $(MODULEDIR) # Dependencies for TARGET: SRC and MODULEDIR
-	@$(COMP) $(COMPFLAGS) -g $(SRC) -o $@
+	@$(COMP) $(COMPFLAGS) -g $(SRC) -o $@ -lX11
 
 $(MODULEDIR): # To create MODULEDIR: compile all modules listed in MODULES
 	@$(COMP) $(COMPFLAGS) -c -x c++-system-header $(MODULES)

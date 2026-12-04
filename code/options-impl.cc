@@ -7,12 +7,19 @@ import <stdexcept>;
 using namespace std;
 
 void checkAbilityOrder(const string &order, const string &known) {
-    if (static_cast<int>(order.size()) != AbilitiesPerPlayer) {
+    int size = order.size();
+    if (size != AbilitiesPerPlayer) {
         throw invalid_argument{"ability order must be exactly 5 letters: " + order};
     }
     for (char letter : order) {
-        if (known.find(letter) == string::npos) {
-            throw invalid_argument{"unknown ability letter " + string(1, letter) + " in " + order};
+        bool isKnown = false;
+        for (char k : known) {
+            if (k == letter) isKnown = true;
+        }
+        if (!isKnown) {
+            string message = "unknown ability letter ";
+            message += letter;
+            throw invalid_argument{message + " in " + order};
         }
         int copies = 0;
         for (char other : order) {
@@ -42,8 +49,8 @@ Options parseOptions(const vector<string> &args, const string &known) {
             const string &value = args[i + 1];
             ++i;  // skip the value; it has been used
 
-            int player = flag.back() - '1';  // last character: '1' -> 0, '2' -> 1
-            if (flag.starts_with("-ability")) {
+            int player = flag[flag.length() - 1] - '1';  // last character: '1' -> 0, '2' -> 1
+            if (flag == "-ability1" || flag == "-ability2") {
                 checkAbilityOrder(value, known);
                 options.abilities[player] = value;
             } else {

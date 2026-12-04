@@ -3,6 +3,7 @@ import <iostream>;
 import <stdexcept>;
 
 import textdisplay;
+import graphicsdisplay;
 import activeplayerview;
 import viewpoint;
 import options;
@@ -19,8 +20,11 @@ int main(int argc, char *argv[]) {
         // Attaches itself to game. Created after game, so it is destroyed first.
         TextDisplay text{game, make_unique<ActivePlayerView>(), cout};
 
-        // PLACEHOLDER - expected to change. Owner: Karen (GraphicsDisplay).
-        // TODO: if options.graphics, create a GraphicsDisplay the same way.
+        // Only with -graphics. Created after game, so it is destroyed first.
+        unique_ptr<GraphicsDisplay> graphics;
+        if (options.graphics) {
+            graphics = make_unique<GraphicsDisplay>(game, make_unique<ActivePlayerView>());
+        }
 
         Controller controller{game, cout, cout};
         controller.run(cin);

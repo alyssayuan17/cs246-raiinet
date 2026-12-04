@@ -6,7 +6,6 @@ import <fstream>;
 import <string>;
 import <vector>;
 import <stdexcept>;
-import <cctype>;
 
 import game;
 import types;
@@ -35,7 +34,9 @@ bool readInt(const string &word, int &n) {
 
 // True if word is a single letter, such as a link ID.
 bool isLetter(const string &word) {
-    return word.size() == 1 && isalpha(static_cast<unsigned char>(word[0]));
+    if (word.size() != 1) return false;
+    char c = word[0];
+    return (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z');
 }
 
 Direction readDirection(const string &word) {
@@ -47,14 +48,7 @@ Direction readDirection(const string &word) {
 }
 
 Controller::Controller(Game &game, ostream &out, ostream &err)
-    : game{game}, out{out}, err{err} {
-    commands["move"] = [this](istringstream &args) { moveCommand(args); };
-    commands["ability"] = [this](istringstream &args) { abilityCommand(args); };
-    commands["abilities"] = [this](istringstream &args) { abilitiesCommand(args); };
-    commands["board"] = [this](istringstream &args) { boardCommand(args); };
-    commands["quit"] = [this](istringstream &args) { quitCommand(args); };
-    commands["sequence"] = [this](istringstream &args) { sequenceCommand(args); };
-}
+    : game{game}, out{out}, err{err} {}
 
 void Controller::run(istream &input) {
     string line;
@@ -79,14 +73,16 @@ void Controller::runLine(const string &line) {
     string name;
     if (!(args >> name)) return;   // blank line
 
-    auto found = commands.find(name);
-    if (found == commands.end()) {
-        err << "Unknown command: " << name << endl;
-        return;
-    }
-
+    // Each command reads its own arguments.
+    // A new command needs one function and one more else-if here.
     try {
-        found->second(args);
+        if (name == "move") moveCommand(args);
+        else if (name == "ability") abilityCommand(args);
+        else if (name == "abilities") abilitiesCommand(args);
+        else if (name == "board") boardCommand(args);
+        else if (name == "quit") quitCommand(args);
+        else if (name == "sequence") sequenceCommand(args);
+        else err << "Unknown command: " << name << endl;
     } catch (invalid_argument &e) {
         err << "Invalid " << name << ": " << e.what() << endl;
     }

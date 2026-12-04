@@ -6,8 +6,8 @@ import <vector>;
 // Settings from the command line, e.g. ./raiinet -ability1 LFDSP -graphics
 // Index 0 is player 1 and index 1 is player 2, same as Link::getOwner().
 export struct Options {
-    std::vector<std::string> abilities{"LFDSP", "LFDSP"};  // default order from the spec
-    std::vector<std::string> linkFiles{"", ""};            // "" means random order
+    std::vector<std::string> abilities = std::vector<std::string>(2, "LFDSP");   // default order from the spec
+    std::vector<std::string> linkFiles = std::vector<std::string>(2, "");        // "" means random order
     bool graphics = false;
 };
 

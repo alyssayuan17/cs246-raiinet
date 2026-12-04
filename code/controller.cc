@@ -3,8 +3,6 @@ export module controller;
 import <iostream>;
 import <sstream>;
 import <string>;
-import <map>;
-import <functional>;
 
 import game;
 
@@ -18,10 +16,6 @@ export class Controller {
     bool quit = false;
     bool announced = false;   // winner already printed
     int depth = 0;            // how many sequence files are running inside each other
-
-    // Command name -> code that runs it. Each one reads its own arguments.
-    // A new command needs one function and one entry in the constructor.
-    std::map<std::string, std::function<void(std::istringstream &)>> commands;
 
     void runLine(const std::string &line);
     bool finished() const;
