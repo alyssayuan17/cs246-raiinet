@@ -139,13 +139,13 @@ int GraphicsDisplay::drawStat(int x, int baseline, const string &name, const str
 vector<string> GraphicsDisplay::infoLines(int player, int viewer) const {
     const Player &owner = game.getPlayer(player);
     vector<string> lines;
-    lines.push_back(game.currentPlayer() == player ? "turn" : "waiting");
-    lines.push_back(asString(owner.getDownloadedData()));
-    lines.push_back(asString(owner.getDownloadedVirus()));
-    lines.push_back(asString(game.abilitiesLeft(player)));
+    lines.emplace_back(game.currentPlayer() == player ? "turn" : "waiting");
+    lines.emplace_back(asString(owner.getDownloadedData()));
+    lines.emplace_back(asString(owner.getDownloadedVirus()));
+    lines.emplace_back(asString(game.abilitiesLeft(player)));
     for (int i = 0; i < LinksPerPlayer; ++i) {
         const Link *link = owner.findOwnedLink(linkIdFor(player, i));
-        lines.push_back(asString(link->getId()) + " " + link->displayFor(viewer));
+        lines.emplace_back(asString(link->getId()) + " " + link->displayFor(viewer));
     }
     return lines;
 }

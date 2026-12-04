@@ -72,8 +72,8 @@ SRC = code/types.cc \
       code/main.cc
 
 # Dependencies / Modules (every standard header the code imports)
-MODULES = memory variant stdexcept vector string fstream sstream map iostream \
-          functional utility cstdlib ctime cctype
+MODULES = memory stdexcept vector string fstream sstream iostream \
+          utility cstdlib ctime
 
 ARGS =
 

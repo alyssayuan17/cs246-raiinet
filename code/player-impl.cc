@@ -11,7 +11,7 @@ Player::Player(int playerIndex, vector<unique_ptr<Link>> links,
                vector<unique_ptr<Ability>> abilities)
     : playerIndex{playerIndex}, links{move(links)}, abilities{move(abilities)} {
     for (auto &ability : this->abilities) {
-        abilityCodes.push_back(ability ? ability->code() : '\0');
+        abilityCodes += ability ? ability->code() : '\0';
     }
 }
 

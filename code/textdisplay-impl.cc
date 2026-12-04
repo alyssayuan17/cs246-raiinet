@@ -15,7 +15,7 @@ using namespace std;
 const int LinksPerLine = 4;
 
 void printBorder(ostream &out, int width) {
-    for (int col = 0; col < width; ++col) out.put('=');
+    for (int col = 0; col < width; ++col) out << '=';
     out << endl;
 }
 

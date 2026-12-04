@@ -13,7 +13,7 @@ import player;
 import link;
 
 // Game: Model: owns board and players, enforces rules, notifies displays.
-export class Game : public Subject, private GameContext {
+export class Game : public Subject, public GameContext {
     Board board;
     std::vector<Player> players;          // index 0 is player 1
     int current = 0;                      // index of the player whose turn it is

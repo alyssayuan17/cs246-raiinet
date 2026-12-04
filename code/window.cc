@@ -12,9 +12,9 @@ export class Xwindow {
   unsigned long colours[25];   // one per colour in the enum below
 
   // Not copyable: two copies would close the same X connection twice.
-  // Declared private and never defined, so any copy is a compile error.
-  Xwindow(const Xwindow&);
-  Xwindow &operator=(const Xwindow&);
+  // Deleted, so any copy is a compile error.
+  Xwindow(const Xwindow&) = delete;
+  Xwindow &operator=(const Xwindow&) = delete;
 
  public:
   Xwindow(int width=500, int height=500);  // Constructor; displays the window.

@@ -9,7 +9,6 @@ import <sstream>;
 import <stdexcept>;
 import <utility>;
 import <cstdlib>;
-import <ctime>;
 
 using namespace std;
 
@@ -75,7 +74,7 @@ vector<LinkSpec> readLinkSpecs(istream &in) {
             throw invalid_argument{"duplicate link \"" + token + "\""};
         }
         seen[t][strength] = true;
-        specs.push_back(LinkSpec{type, strength});
+        specs.emplace_back(LinkSpec{type, strength});
     }
 
     if (specs.size() != LinksPerPlayer) {
@@ -95,17 +94,11 @@ vector<LinkSpec> readLinkFile(const string &path) {
 vector<LinkSpec> randomLinkSpecs() {
     vector<LinkSpec> specs;
     for (int s = 1; s <= 4; ++s) {
-        specs.push_back(LinkSpec{'V', s});
-        specs.push_back(LinkSpec{'D', s});
+        specs.emplace_back(LinkSpec{'V', s});
+        specs.emplace_back(LinkSpec{'D', s});
     }
 
-    // Seed once per run so each game gets a different order.
-    static bool seeded = false;
-    if (!seeded) {
-        srand(time(nullptr));
-        seeded = true;
-    }
-
+    // Game's constructor seeds rand() once per run.
     // Fisher-Yates shuffle: swap each slot with a random earlier-or-same slot.
     for (int i = specs.size() - 1; i > 0; --i) {
         int j = rand() % (i + 1);
@@ -118,7 +111,7 @@ vector<unique_ptr<Link>> createLinks(
     int owner, const vector<LinkSpec> &specs) {
     vector<unique_ptr<Link>> links;
     for (int i = 0; i < static_cast<int>(specs.size()); ++i) {
-        links.push_back(make_unique<Link>(
+        links.emplace_back(make_unique<Link>(
             linkIdFor(owner, i), owner, specs[i].type, specs[i].strength));
     }
     return links;

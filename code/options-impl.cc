@@ -43,7 +43,7 @@ Options parseOptions(const vector<string> &args, const string &known) {
         } else if (flag == "-ability1" || flag == "-ability2" ||
                    flag == "-link1" || flag == "-link2") {
             // These flags need a value after them, e.g. -ability1 LFDSP.
-            if (i + 1 >= count || args[i + 1].empty() || args[i + 1][0] == '-') {
+            if (i + 1 >= count || args[i + 1].size() == 0 || args[i + 1][0] == '-') {
                 throw invalid_argument{flag + " needs a value after it"};
             }
             const string &value = args[i + 1];
@@ -66,7 +66,7 @@ Options parseOptions(const vector<string> &args, const string &known) {
 Options parseOptions(int argc, char *argv[]) {
     vector<string> args;
     for (int i = 1; i < argc; ++i) {
-        args.push_back(argv[i]);
+        args.emplace_back(argv[i]);
     }
     return parseOptions(args);
 }

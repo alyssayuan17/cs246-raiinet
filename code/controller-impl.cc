@@ -116,7 +116,7 @@ void Controller::abilityCommand(istringstream &args) {
 
     vector<string> words;
     string word;
-    while (args >> word) words.push_back(word);
+    while (args >> word) words.emplace_back(word);
 
     // Each ability checks that it got the kind of target it needs.
     AbilityArgs target;

@@ -4,6 +4,8 @@ import <string>;
 import <vector>;
 import <memory>;
 import <utility>;
+import <cstdlib>;
+import <ctime>;
 
 import ability;
 import abilityfactory;
@@ -26,22 +28,25 @@ Player makePlayer(int index, const Options &options) {
     AbilityFactory factory;
     vector<unique_ptr<Ability>> abilities;
     for (int slot = 0; slot < AbilitiesPerPlayer; ++slot) {
-        abilities.push_back(factory.create(order[slot]));
+        abilities.emplace_back(factory.create(order[slot]));
     }
 
     const auto &path = options.linkFiles.at(index);
-    auto specs = path.empty() ? randomLinkSpecs() : readLinkFile(path);
+    auto specs = path.size() == 0 ? randomLinkSpecs() : readLinkFile(path);
     return Player{index, createLinks(index, specs), std::move(abilities)};
 }
 
 Game::Game(const Options &options) {
-    players.push_back(makePlayer(0, options));
-    players.push_back(makePlayer(1, options));
+    // Seed once per run, before either player's links can be shuffled,
+    // so each game gets a different random order.
+    srand(time(nullptr));
+    players.emplace_back(makePlayer(0, options));
+    players.emplace_back(makePlayer(1, options));
     for (auto &player : players) {
         const int index = player.getPlayerIndex();
         vector<Link *> startingLinks;
         for (int i = 0; i < LinksPerPlayer; ++i) {
-            startingLinks.push_back(player.findOwnedLink(linkIdFor(index, i)));
+            startingLinks.emplace_back(player.findOwnedLink(linkIdFor(index, i)));
         }
         board.placeStartingLinks(index, startingLinks);
     }

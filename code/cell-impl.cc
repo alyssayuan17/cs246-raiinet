@@ -14,7 +14,7 @@ void Cell::setOccupant(Link *link) { occupant = link; }
 void Cell::clearOccupant() { occupant = nullptr; }
 
 void Cell::addEffect(unique_ptr<CellEffect> effect) {
-    effects.push_back(move(effect));
+    effects.emplace_back(move(effect));
 }
 
 void Cell::clearEffectsOf(int player) {
@@ -27,7 +27,7 @@ void Cell::clearEffectsOf(int player) {
     }
 }
 
-bool Cell::hasEffects() const { return !effects.empty(); }
+bool Cell::hasEffects() const { return effects.size() != 0; }
 
 const vector<unique_ptr<CellEffect>> &Cell::getEffects() const {
     return effects;
@@ -42,6 +42,6 @@ bool Cell::canEnter(const Link &link) const {
 
 char Cell::symbol() const {
     if (occupant) return occupant->getId();
-    if (!effects.empty()) return effects.front()->symbol();
+    if (effects.size() != 0) return effects[0]->symbol();
     return '.';
 }

@@ -4,7 +4,7 @@ import <vector>;
 import observer;
 
 void Subject::attach(Observer *o){
-    observers.push_back(o);
+    observers.emplace_back(o);
 }
 
 void Subject::detach(Observer *o){

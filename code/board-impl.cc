@@ -11,8 +11,8 @@ using namespace std;
 
 Board::Board() : rows{DefaultSize}, cols{DefaultSize} {
     for (int r = 0; r < rows; ++r) {
-        cells.push_back(vector<Cell>{});
-        for (int c = 0; c < cols; ++c) cells[r].push_back(Cell{});
+        cells.emplace_back(vector<Cell>{});
+        for (int c = 0; c < cols; ++c) cells[r].emplace_back(Cell{});
     }
 
     // Server ports: the middle two squares of each player's home row.
