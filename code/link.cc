@@ -57,7 +57,7 @@ export class Link {
 };
 
 // Number of links each player starts with.
-export inline constexpr int LinksPerPlayer = 8;
+export inline const int LinksPerPlayer = 8;
 
 // The ID character for a player's index-th link: 'a'+index for player 0,
 // 'A'+index for player 1.
