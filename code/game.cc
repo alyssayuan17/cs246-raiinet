@@ -25,6 +25,7 @@ export class Game : public Subject, private GameContext {
     Link *findLinkById(char id) override;
     bool canPlaceFirewall(Position pos) const override;
     void placeFirewall(Position pos) override;
+    bool teleportLink(char id, Position destination) override;
 
     // Ends the current player's turn and passes it to the next player.
     void endTurn();

@@ -174,6 +174,23 @@ void Game::placeFirewall(Position pos) {
     board.cellAt(pos).addEffect(make_unique<FirewallEffect>(current));
 }
 
+bool Game::teleportLink(char id, Position destination) {
+    Link *link = players[current].findOwnedLink(id);
+    if (!link || link->isFrozen()) return false;
+
+    Position source;
+    if (!board.find(*link, source)) return false;
+
+    if (!board.isOnBoard(destination)) return false;
+
+    const Cell &cell = board.cellAt(destination);
+    if (!cell.isEmpty() || cell.hasEffects()) return false;
+
+    board.removeLink(source);
+    board.placeLink(link, destination);
+    return true;
+}
+
 bool Game::useAbility(int slot, const AbilityArgs &args) {
     if (isOver() || slot < 1 || slot > AbilitiesPerPlayer || abilityUsedThisTurn) return false;
     AbilityArgs target = args;
