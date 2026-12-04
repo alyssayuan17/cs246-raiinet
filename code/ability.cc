@@ -22,6 +22,8 @@ export class GameContext {
     // Puts a firewall owned by the current player on pos.
     virtual void placeFirewall(Position pos) = 0;
 
+    virtual bool hasMoveWithout(const Link &excluded) const = 0;
+
     virtual bool teleportLink(char id, Position destination) = 0;
 };
 

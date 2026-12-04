@@ -8,6 +8,7 @@ import subject;
 import types;
 import options;
 import board;
+import cell;
 import player;
 import link;
 
@@ -24,7 +25,12 @@ export class Game : public Subject, private GameContext {
     Link *findLinkById(char id) override;
     bool canPlaceFirewall(Position pos) const override;
     void placeFirewall(Position pos) override;
+    bool hasMoveWithout(const Link &excluded) const override;
     bool teleportLink(char id, Position destination) override;
+
+    bool getLegalMove(const Link &link, Direction dir,
+                      Position &from, Position &to) const;
+    bool applyLandingEffects(Link &link, const Cell &destination);
 
     // Ends the current player's turn and passes it to the next player.
     void endTurn();
