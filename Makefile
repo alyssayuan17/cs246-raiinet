@@ -45,7 +45,6 @@ SRC = code/types.cc \
       code/options-impl.cc \
       code/observer-impl.cc \
       code/subject-impl.cc \
-      code/viewpoint-impl.cc \
       code/activeplayerview-impl.cc \
       code/fixedplayerview-impl.cc \
       code/textdisplay-impl.cc \

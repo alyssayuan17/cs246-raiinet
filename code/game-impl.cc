@@ -1,6 +1,5 @@
 module game;
 
-import <iostream>; // TODO: remove with the [stub] lines. Game should not print.
 import <string>;
 import <vector>;
 import <memory>;
@@ -200,7 +199,7 @@ bool Game::useAbility(int slot, const AbilityArgs &args) {
 }
 
 string Game::abilityName(int slot) const {
-    if (slot < 1 || slot > AbilitiesPerPlayer) return {};
+    if (slot < 1 || slot > AbilitiesPerPlayer) return "";
     switch (players[current].abilityCode(slot - 1)) {
         case 'L': return "Link Boost";
         case 'F': return "Firewall";
@@ -210,7 +209,7 @@ string Game::abilityName(int slot) const {
         case 'H': return "Hide";
         case 'I': return "Ice";
         case 'T': return "Teleport";
-        default: return {};
+        default: return "";
     }
 }
 

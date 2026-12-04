@@ -12,7 +12,6 @@ import player;
 import link;
 
 // Game: Model: owns board and players, enforces rules, notifies displays.
-// PLACEHOLDER parts are marked in game-impl.cc.
 export class Game : public Subject, private GameContext {
     Board board;
     std::vector<Player> players;          // index 0 is player 1

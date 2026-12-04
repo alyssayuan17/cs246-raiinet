@@ -15,10 +15,9 @@ export struct Options {
 export inline const int AbilitiesPerPlayer = 5;
 export inline const int MaxCopies = 2;
 
-// PLACEHOLDER - expected to change. Owner: Alyssa (AbilityFactory).
-// TODO: get these letters from AbilityFactory, so adding an ability only
-// needs a new registry entry.
-// Options relies on: one letter per ability, no letter used twice.
+// The letter of every ability AbilityFactory can create:
+// Link boost, Firewall, Download, Scan, Polarize, Hide, Ice, Teleport.
+// A new ability needs its letter here and a case in AbilityFactory::create.
 export inline const std::string KnownAbilities = "LFDSPHIT";
 
 // Reads the arguments after the program name.

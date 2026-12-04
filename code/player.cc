@@ -10,7 +10,6 @@ import link;
 
 
 // Player: A player: owns links and ability cards, tracks downloads.
-// Placeholder class; interface to be filled in from uml.pdf.
 export class Player {
     int playerIndex; // 0 = P1, 1 = P2
     int downloadedData = 0;
