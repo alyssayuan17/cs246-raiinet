@@ -43,7 +43,6 @@ SRC = code/types.cc \
       code/graphicsdisplay.cc \
       code/controller.cc \
       code/options-impl.cc \
-      code/observer-impl.cc \
       code/subject-impl.cc \
       code/activeplayerview-impl.cc \
       code/fixedplayerview-impl.cc \
