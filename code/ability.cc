@@ -21,6 +21,8 @@ export class GameContext {
     virtual bool canPlaceFirewall(Position pos) const = 0;
     // Puts a firewall owned by the current player on pos.
     virtual void placeFirewall(Position pos) = 0;
+
+    virtual bool teleportLink(char id, Position destination) = 0;
 };
 
 export class Ability {
