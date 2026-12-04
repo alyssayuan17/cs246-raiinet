@@ -84,6 +84,7 @@ Abilities: 4
 A: ? B: ? C: ? D: ?
 E: ? F: ? G: ? H: ?
 That ability can't be used now.
+That ability can't be used now.
 Player 1:
 Downloaded: 0D, 0V
 Abilities: 4
@@ -136,6 +137,26 @@ e: D3 f: V4 g: D2 h: D1
 ........
 ...a....
 .....w..
+...DE...
+ABCSSFGH
+========
+Player 2:
+Downloaded: 0D, 0V
+Abilities: 3
+A: ? B: ? C: ? D: ?
+E: ? F: ? G: ? H: ?
+Player 1:
+Downloaded: 0D, 0V
+Abilities: 3
+a: V1 b: D4 c: V3 d: V2
+e: D3 f: V4 g: D2 h: D1
+========
+..cSSfg.
+...de..h
+........
+........
+...a....
+.....b..
 ...DE...
 ABCSSFGH
 ========
@@ -148,36 +169,16 @@ That ability can't be used now.
 Player 1:
 Downloaded: 0D, 0V
 Abilities: 3
-a: V1 b: D4 c: V3 d: V2
-e: D3 f: V4 g: D2 h: D1
-========
-..cSSfg.
-...de..h
-b.......
-........
-...a....
-.....w..
-...DE...
-ABCSSFGH
-========
-Player 2:
-Downloaded: 0D, 0V
-Abilities: 3
-A: ? B: ? C: ? D: ?
-E: ? F: ? G: ? H: ?
-Player 1:
-Downloaded: 0D, 0V
-Abilities: 3
-a: ? b: ? c: ? d: ?
+a: ? b: D4 c: ? d: ?
 e: ? f: ? g: ? h: ?
 ========
 ..cSSfg.
 ...de..h
 ........
-b.......
+........
 ...a....
 .....w..
-...DE...
+...DEb..
 ABCSSFGH
 ========
 Player 2:
@@ -194,10 +195,10 @@ e: D3 f: V4 g: D2 h: D1
 ..cSSfg.
 ...de..h
 ........
-b.......
+........
 ...a....
 .....w..
-...DE..H
+...DEb.H
 ABCSSFG.
 ========
 Player 2:

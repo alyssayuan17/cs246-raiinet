@@ -7,6 +7,7 @@ ability 1 a 3 3
 move a down
 ability 1 c
 move H up
+ability 2 b 7 7
 ability 2 c 2 2
 move h down
 ability 2 5 5

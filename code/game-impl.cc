@@ -58,51 +58,80 @@ Position stepFor(Direction dir) {
     return Position{0, 1};
 }
 
+bool Game::getLegalMove(const Link &link, Direction dir,
+                        Position &from, Position &to) const {
+    if (link.isFrozen() || !board.find(link, from)) return false;
+
+    Position step = stepFor(dir);
+    int distance = link.moveDistance();
+    to = Position{from.row + step.row * distance, from.col + step.col * distance};
+
+    int owner = link.getOwner();
+    if (board.isExitFor(to, owner)) return true;
+    if (!board.isOnBoard(to)) return false;
+
+    const Cell &destination = board.cellAt(to);
+    const Link *occupant = destination.getOccupant();
+    if (occupant && occupant->getOwner() == owner) return false;
+    return destination.canEnter(link);
+}
+
+bool Game::hasMoveWithout(const Link &excluded) const {
+    int owner = excluded.getOwner();
+    const Direction directions[] = {
+        Direction::Up, Direction::Down, Direction::Left, Direction::Right
+    };
+
+    for (int i = 0; i < LinksPerPlayer; ++i) {
+        const Link *link = players[owner].findOwnedLink(linkIdFor(owner, i));
+        if (!link || link == &excluded) continue;
+
+        for (Direction dir : directions) {
+            Position from;
+            Position to;
+            if (getLegalMove(*link, dir, from, to)) return true;
+        }
+    }
+    return false;
+}
+
+// Return true if an effect downloaded the link before it could occupy the cell.
+bool Game::applyLandingEffects(Link &link, const Cell &destination) {
+    for (const auto &effect : destination.getEffects()) {
+        int by = effect->onEnter(link);
+        if (by != NoDownload) {
+            download(by, link);
+            return true;
+        }
+    }
+    return false;
+}
+
 // Controller relies on: returns false if the move is illegal and the turn
 // does not end.
 bool Game::move(char id, Direction dir) {
     if (isOver()) return false;
 
-    // Must be one of the current player's links that is still on the board.
     Link *link = players[current].findOwnedLink(id);
     if (!link) return false;
+
     Position from;
-    if (!board.find(*link, from)) return false;   // already downloaded
-    if (link->isFrozen()) return false;
+    Position to;
+    if (!getLegalMove(*link, dir, from, to)) return false;
 
-    // A boosted link jumps straight to the square two away.
-    Position step = stepFor(dir);
-    int distance = link->moveDistance();
-    Position to{from.row + step.row * distance, from.col + step.col * distance};
-
-    // Off the opponent's edge: the mover downloads their own link.
     if (board.isExitFor(to, current)) {
         download(current, *link);
         endTurn();
         return true;
     }
 
-    // Any other edge, a square holding one of your own links, and your own
-    // server ports are illegal.
-    if (!board.isOnBoard(to)) return false;
     Cell &dest = board.cellAt(to);
     Link *defender = dest.getOccupant();
-    if (defender && defender->getOwner() == current) return false;
-    if (!dest.canEnter(*link)) return false;
-
-    // The move is legal from here on.
     board.removeLink(from);
 
-    // Square effects come first: a server port downloads the link, and an
-    // opponent's firewall reveals it and downloads it if it is a virus.
-    // The firewall applies before any battle on its square.
-    for (auto &effect : dest.getEffects()) {
-        int by = effect->onEnter(*link);
-        if (by != NoDownload) {
-            download(by, *link);
-            endTurn();
-            return true;
-        }
+    if (applyLandingEffects(*link, dest)) {
+        endTurn();
+        return true;
     }
 
     // Battle: both links are revealed; the higher strength wins and the
@@ -178,15 +207,22 @@ bool Game::teleportLink(char id, Position destination) {
     if (!link || link->isFrozen()) return false;
 
     Position source;
-    if (!board.find(*link, source)) return false;
+    if (!board.find(*link, source) || !board.isOnBoard(destination)) return false;
 
-    if (!board.isOnBoard(destination)) return false;
+    int opponentBackRow = 0;
+    if (current == 0) opponentBackRow = board.getRows() - 1;
+    if (destination.row == opponentBackRow) return false;
 
     const Cell &cell = board.cellAt(destination);
-    if (!cell.isEmpty() || cell.hasEffects()) return false;
+    if (!cell.isEmpty()) return false;
+    for (const auto &effect : cell.getEffects()) {
+        if (effect->symbol() == 'S') return false;
+    }
 
     board.removeLink(source);
-    board.placeLink(link, destination);
+    if (!applyLandingEffects(*link, cell)) {
+        board.placeLink(link, destination);
+    }
     return true;
 }
 
