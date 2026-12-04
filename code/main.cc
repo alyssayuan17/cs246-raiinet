@@ -17,7 +17,7 @@ int main(int argc, char *argv[]) {
         Game game{options};
 
         // Attaches itself to game. Created after game, so it is destroyed first.
-        TextDisplay text{game, unique_ptr<Viewpoint>{new ActivePlayerView{}}, cout};
+        TextDisplay text{game, make_unique<ActivePlayerView>(), cout};
 
         // PLACEHOLDER - expected to change. Owner: Karen (GraphicsDisplay).
         // TODO: if options.graphics, create a GraphicsDisplay the same way.

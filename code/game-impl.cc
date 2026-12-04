@@ -19,7 +19,8 @@ import link;
 
 using namespace std;
 
-namespace {
+// Builds player index's abilities and links from the command-line options.
+// Not exported, so only this file can call it.
 Player makePlayer(int index, const Options &options) {
     const auto &order = options.abilities.at(index);
     checkAbilityOrder(order, KnownAbilities);
@@ -32,7 +33,6 @@ Player makePlayer(int index, const Options &options) {
     const auto &path = options.linkFiles.at(index);
     auto specs = path.empty() ? randomLinkSpecs() : readLinkFile(path);
     return Player{index, createLinks(index, specs), std::move(abilities)};
-}
 }
 
 Game::Game(const Options &options) {

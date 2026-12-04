@@ -3,7 +3,7 @@ export module celleffect;
 import link;
 
 // Returned by onEnter when nobody downloads the link.
-export inline constexpr int NoDownload = -1;
+export inline const int NoDownload = -1;
 
 // CellEffect: Abstract effect on a cell (server port, firewall, ...).
 // Each effect belongs to a player, so a player's effects can be cleared.
