@@ -31,7 +31,6 @@ Xwindow::Xwindow(int width, int height) {
   // Set up colours.
   XColor xcolour;
   Colormap cmap;
-  // Same order as the enum in window.cc.
   const char *color_vals[25]={
       "white", "black", "red", "green", "blue",
       "cyan", "yellow", "magenta", "orange", "brown",

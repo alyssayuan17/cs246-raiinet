@@ -2,7 +2,12 @@ export module types;
 
 // Small shared types named in uml.pdf (Direction, Position, AbilityArgs).
 
-export enum class Direction { Up, Down, Left, Right };
+export struct Direction {
+    inline static const int Up = 0;
+    inline static const int Down = 1;
+    inline static const int Left = 2;
+    inline static const int Right = 3;
+};
 
 // A square on the board. The top left corner is row 0, col 0.
 export struct Position {

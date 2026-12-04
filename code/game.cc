@@ -28,7 +28,7 @@ export class Game : public Subject, public GameContext {
     bool hasMoveWithout(const Link &excluded) const override;
     bool teleportLink(char id, Position destination) override;
 
-    bool getLegalMove(const Link &link, Direction dir,
+    bool getLegalMove(const Link &link, int dir,
                       Position &from, Position &to) const;
     bool applyLandingEffects(Link &link, const Cell &destination);
 
@@ -45,7 +45,7 @@ export class Game : public Subject, public GameContext {
     // Moves the current player's link id one step (two if boosted) in dir,
     // then handles exits, server ports, firewalls, and battles and ends the
     // turn. Returns false, changing nothing, if the move is illegal.
-    bool move(char id, Direction dir);
+    bool move(char id, int dir);
     bool useAbility(int slot, const AbilityArgs &args);
 
     // From uml.pdf (players are indices, as in Link::getOwner()).

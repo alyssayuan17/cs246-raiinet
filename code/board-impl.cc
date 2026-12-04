@@ -83,10 +83,16 @@ bool Board::find(const Link &link, Position &pos) const {
 }
 
 Position Board::startPosition(int player, int index) const {
-    int homeRow = player == 0 ? 0 : rows - 1;
-    int innerRow = player == 0 ? 1 : rows - 2;
-    bool onPort = index == cols / 2 - 1 || index == cols / 2;
-    return Position{onPort ? innerRow : homeRow, index};
+    int homeRow = 0;
+    int innerRow = 1;
+    if (player != 0) {
+        homeRow = rows - 1;
+        innerRow = rows - 2;
+    }
+    if (index == cols / 2 - 1 || index == cols / 2) {
+        return Position{innerRow, index};
+    }
+    return Position{homeRow, index};
 }
 
 void Board::placeStartingLinks(int player, const vector<Link *> &links) {

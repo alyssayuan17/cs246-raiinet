@@ -9,7 +9,7 @@ export class Xwindow {
   Window w;
   int s;
   GC gc;
-  unsigned long colours[25];   // one per colour in the enum below
+  unsigned long colours[25];
 
   // Not copyable: two copies would close the same X connection twice.
   // Deleted, so any copy is a compile error.

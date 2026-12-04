@@ -39,7 +39,7 @@ bool isLetter(const string &word) {
     return (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z');
 }
 
-Direction readDirection(const string &word) {
+int readDirection(const string &word) {
     if (word == "up") return Direction::Up;
     if (word == "down") return Direction::Down;
     if (word == "left") return Direction::Left;
