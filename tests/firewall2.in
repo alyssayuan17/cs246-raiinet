@@ -1,0 +1,18 @@
+ability 1 2 4
+move e down
+move D up
+ability 2 3 3
+move h down
+move D up
+move h up
+move D up
+move h down
+move E up
+move h up
+move E up
+move h down
+move E up
+move h up
+move E up
+board
+quit

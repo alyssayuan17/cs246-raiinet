@@ -1,0 +1,18 @@
+ability 1 A 3 3
+ability 1 a 0 3
+ability 1 a 1 3
+ability 1 a 9 9
+ability 1 a
+ability 1 a 3 3
+move a down
+ability 1 c
+move H up
+ability 2 c 2 2
+move h down
+ability 2 5 5
+move H down
+ability 2 b 5 5
+ability 2 b 2 0
+move b down
+move H up
+quit

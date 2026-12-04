@@ -1,0 +1,186 @@
+That ability can't be used now.
+That ability can't be used now.
+That ability can't be used now.
+That ability can't be used now.
+Player 1:
+Downloaded: 0D, 0V
+Abilities: 4
+a: V1 b: D4 c: V3 d: V2
+e: D3 f: V4 g: D2 h: D1
+========
+abcSSfgh
+...de...
+........
+........
+....m...
+........
+...DE...
+ABCSSFGH
+========
+Player 2:
+Downloaded: 0D, 0V
+Abilities: 5
+A: ? B: ? C: ? D: ?
+E: ? F: ? G: ? H: ?
+That ability can't be used now.
+Player 1:
+Downloaded: 0D, 0V
+Abilities: 4
+a: ? b: ? c: ? d: ?
+e: ? f: ? g: ? h: ?
+========
+.bcSSfgh
+a..de...
+........
+........
+....m...
+........
+...DE...
+ABCSSFGH
+========
+Player 2:
+Downloaded: 0D, 0V
+Abilities: 5
+A: D1 B: D2 C: D3 D: D4
+E: V1 F: V2 G: V3 H: V4
+That ability can't be used now.
+Player 1:
+Downloaded: 0D, 0V
+Abilities: 4
+a: ? b: ? c: ? d: ?
+e: ? f: ? g: ? h: ?
+========
+.bcSSfgh
+a..de...
+........
+...w....
+....m...
+........
+...DE...
+ABCSSFGH
+========
+Player 2:
+Downloaded: 0D, 0V
+Abilities: 4
+A: D1 B: D2 C: D3 D: D4
+E: V1 F: V2 G: V3 H: V4
+Player 1:
+Downloaded: 0D, 0V
+Abilities: 4
+a: V1 b: D4 c: V3 d: V2
+e: D3 f: V4 g: D2 h: D1
+========
+.bcSSfgh
+a..de...
+........
+...w....
+....m...
+....E...
+...D....
+ABCSSFGH
+========
+Player 2:
+Downloaded: 0D, 0V
+Abilities: 4
+A: ? B: ? C: ? D: ?
+E: ? F: ? G: ? H: ?
+Player 1:
+Downloaded: 0D, 0V
+Abilities: 4
+a: ? b: ? c: ? d: ?
+e: ? f: ? g: ? h: ?
+========
+.bcSSfg.
+a..de..h
+........
+...w....
+....m...
+....E...
+...D....
+ABCSSFGH
+========
+Player 2:
+Downloaded: 0D, 0V
+Abilities: 4
+A: D1 B: D2 C: D3 D: D4
+E: V1 F: V2 G: V3 H: V4
+Player 1:
+Downloaded: 0D, 0V
+Abilities: 4
+a: V1 b: D4 c: V3 d: V2
+e: D3 f: V4 g: D2 h: D1
+========
+.bcSSfg.
+a..de..h
+........
+...w....
+....m...
+........
+...D....
+ABCSSFGH
+========
+Player 2:
+Downloaded: 0D, 1V
+Abilities: 4
+A: ? B: ? C: ? D: ?
+E: V1 F: ? G: ? H: ?
+Player 1:
+Downloaded: 0D, 0V
+Abilities: 4
+a: ? b: ? c: ? d: ?
+e: ? f: ? g: ? h: ?
+========
+.bcSSfg.
+a...e..h
+...d....
+...w....
+....m...
+........
+...D....
+ABCSSFGH
+========
+Player 2:
+Downloaded: 0D, 1V
+Abilities: 4
+A: D1 B: D2 C: D3 D: D4
+E: V1 F: V2 G: V3 H: V4
+Player 1:
+Downloaded: 0D, 0V
+Abilities: 4
+a: V1 b: D4 c: V3 d: V2
+e: D3 f: V4 g: D2 h: D1
+========
+.bcSSfg.
+a...e..h
+...d....
+...w....
+....m...
+...D....
+........
+ABCSSFGH
+========
+Player 2:
+Downloaded: 0D, 1V
+Abilities: 4
+A: ? B: ? C: ? D: ?
+E: V1 F: ? G: ? H: ?
+Player 1:
+Downloaded: 0D, 1V
+Abilities: 4
+a: ? b: ? c: ? d: V2
+e: ? f: ? g: ? h: ?
+========
+.bcSSfg.
+a...e..h
+........
+...w....
+....m...
+...D....
+........
+ABCSSFGH
+========
+Player 2:
+Downloaded: 0D, 1V
+Abilities: 4
+A: D1 B: D2 C: D3 D: D4
+E: V1 F: V2 G: V3 H: V4

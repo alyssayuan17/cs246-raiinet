@@ -1,0 +1,4 @@
+sequence nofile.txt
+sequence seqmoves.txt
+board
+quit

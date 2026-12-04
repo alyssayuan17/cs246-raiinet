@@ -1,0 +1,17 @@
+ability 1 b
+ability 1 A
+move d down
+ability 4 a
+move D up
+board
+ability 1 a
+move d down
+board
+move H up
+move d down
+move H down
+move d down
+move H up
+ability 2 d
+move h down
+quit

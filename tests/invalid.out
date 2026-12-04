@@ -1,0 +1,27 @@
+Unknown command: mvoe
+Invalid move: direction must be up, down, left, or right
+Illegal move. It is still your turn.
+Invalid move: usage: move <link> <up|down|left|right>
+Invalid ability: ability ID must be 1 to 5
+Invalid ability: too many words. Usage: ability <1-5> [link] [row col]
+Invalid abilities: too many words. Usage: abilities
+Player 1:
+Downloaded: 0D, 0V
+Abilities: 5
+a: V1 b: D4 c: V3 d: V2
+e: D3 f: V4 g: D2 h: D1
+========
+abcSSfgh
+...de...
+........
+........
+........
+........
+...DE...
+ABCSSFGH
+========
+Player 2:
+Downloaded: 0D, 0V
+Abilities: 5
+A: ? B: ? C: ? D: ?
+E: ? F: ? G: ? H: ?

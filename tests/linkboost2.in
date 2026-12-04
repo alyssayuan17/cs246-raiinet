@@ -1,0 +1,15 @@
+ability 1 a
+move a right
+move a left
+move a up
+move a down
+move A up
+ability 2 d
+move d right
+move A up
+move a down
+move H up
+move a down
+move H down
+move a down
+quit

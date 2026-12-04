@@ -1,0 +1,33 @@
+Invalid ability: usage: ability <1-5> [link] [row col]
+Invalid ability: ability ID must be 1 to 5
+Invalid ability: ability ID must be 1 to 5
+Invalid ability: ability ID must be 1 to 5
+Invalid ability: usage: ability <1-5> [link] [row col]
+Invalid ability: row and column must be numbers
+Invalid ability: usage: ability <1-5> [link] [row col]
+That ability can't be used now.
+1: Link Boost
+2: Firewall
+3: Download
+4: Scan
+5: Polarize
+Player 1:
+Downloaded: 0D, 0V
+Abilities: 5
+a: ? b: ? c: ? d: ?
+e: ? f: ? g: ? h: ?
+========
+.bcSSfgh
+a..de...
+........
+........
+........
+........
+...DE...
+ABCSSFGH
+========
+Player 2:
+Downloaded: 0D, 0V
+Abilities: 5
+A: D1 B: D2 C: D3 D: D4
+E: V1 F: V2 G: V3 H: V4
